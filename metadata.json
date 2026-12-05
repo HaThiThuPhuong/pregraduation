@@ -1,0 +1,6 @@
+{
+  "name": "Graduation Party - Thư Mời Lễ Tốt Nghiệp",
+  "description": "Trang web thiệp mời lễ tốt nghiệp phong cách teen tông hồng gradient mộng mơ, dải phim kỷ niệm chuyển động, chỉ đường Google Maps và hộp quà lưu bút lời chúc tương tác.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

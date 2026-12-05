@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@font-face {
+  font-family: 'Menata';
+  src: local('Menata'), local('SVN-Menata'), local('Menata Regular'), local('Menata-Regular');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-wavy,
+.font-script,
+.font-menata {
+  font-family: 'Great Vibes', 'Dancing Script', 'Charm', 'Alex Brush', cursive;
+}
+
+.font-handwriting {
+  font-family: 'Dancing Script', 'Charm', 'Alex Brush', cursive;
+}
+
+.font-quote {
+  font-family: 'Dancing Script', 'Charm', 'Playfair Display', cursive, serif;
+}
+
+.font-serif-display {
+  font-family: 'Great Vibes', 'Dancing Script', 'Playfair Display', Georgia, serif;
+}
+
+/* Film Strip Right-to-Left Marquee (Phải qua Trái) */
+@keyframes filmRoll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-film-strip {
+  display: flex;
+  width: max-content;
+  animation: filmRoll 28s linear infinite;
+}
+
+.animate-film-strip:hover {
+  animation-play-state: paused;
+}
+
+/* Floating animation */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+/* Gift Box wobble on hover */
+@keyframes giftWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg) scale(1.03); }
+  75% { transform: rotate(4deg) scale(1.03); }
+}
+
+.hover-gift-wobble:hover {
+  animation: giftWobble 0.6s ease-in-out infinite alternate;
+}
+
+/* Gift Opening Animations */
+@keyframes giftShake {
+  0% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.04) rotate(-5deg); }
+  40% { transform: scale(1.07) rotate(5deg); }
+  60% { transform: scale(1.09) rotate(-4deg); }
+  80% { transform: scale(1.1) rotate(3deg); }
+  100% { transform: scale(1.08) rotate(0deg); }
+}
+
+@keyframes lidFly {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: translateY(-70px) rotate(-18deg) scale(1.08); opacity: 1; }
+  100% { transform: translateY(-110px) rotate(-26deg) scale(1.12); opacity: 0.9; }
+}
+
+@keyframes lightBurst {
+  0% { transform: scale(0.2); opacity: 0; }
+  40% { transform: scale(1.4); opacity: 0.95; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes notePaperEmerge {
+  0% { transform: translateY(120px) scale(0.4) rotate(0deg); opacity: 0; }
+  65% { transform: translateY(-16px) scale(1.04); opacity: 0.95; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes boxPulseGlow {
+  0%, 100% {
+    box-shadow: 0 15px 35px -5px rgba(244, 63, 94, 0.3), 0 0 20px rgba(251, 191, 36, 0.2);
+  }
+  50% {
+    box-shadow: 0 20px 45px -5px rgba(244, 63, 94, 0.5), 0 0 40px rgba(251, 191, 36, 0.45);
+  }
+}
+
+.animate-gift-shake {
+  animation: giftShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite alternate;
+}
+
+.animate-lid-fly {
+  animation: lidFly 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-light-burst {
+  animation: lightBurst 0.9s ease-out forwards;
+}
+
+.animate-note-emerge {
+  animation: notePaperEmerge 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.box-pulse-glow {
+  animation: boxPulseGlow 2.5s ease-in-out infinite;
+}
+
+/* Shimmer animation */
+@keyframes shimmerPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmerPulse 3s ease-in-out infinite;
+}
+
+@keyframes drawHeartStroke {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-draw-heart {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: drawHeartStroke 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(105vh) translateX(40px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal-fall {
+  animation: petalFall linear infinite;
+}
+
+@keyframes introProgressScale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-draw-heart {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .animate-fadeIn,
+  .animate-float,
+  .animate-shimmer,
+  .animate-petal-fall {
+    animation: none;
+  }
+}
+
+/* Trendy Teen Stickers & Photocard Accents */
+.washi-tape-pink {
+  background: rgba(254, 205, 211, 0.88);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(2px);
+  border-left: 3px dashed rgba(244, 63, 94, 0.35);
+  border-right: 3px dashed rgba(244, 63, 94, 0.35);
+}
+
+.tape-corner {
+  background: rgba(255, 241, 242, 0.85);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(3px);
+  border-left: 2px dashed rgba(244, 63, 94, 0.25);
+  border-right: 2px dashed rgba(244, 63, 94, 0.25);
+}
+
+.pasted-photo-shadow {
+  box-shadow: 0 16px 36px -6px rgba(225, 29, 72, 0.18), 0 6px 16px -2px rgba(0, 0, 0, 0.08);
+}
+
+.washi-tape-cream {
+  background: rgba(254, 240, 138, 0.8);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(2px);
+  border-left: 2px dashed rgba(217, 119, 6, 0.3);
+  border-right: 2px dashed rgba(217, 119, 6, 0.3);
+}
+
+.photocard-shadow {
+  box-shadow: 0 12px 32px -8px rgba(244, 63, 94, 0.22), 0 4px 12px -2px rgba(244, 63, 94, 0.12);
+}
+
+.cute-pill-shadow {
+  box-shadow: 0 6px 18px -4px rgba(251, 113, 133, 0.25);
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fdf2f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #f472b6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899;
+}
+
