@@ -129,7 +129,7 @@ export const OpeningCurtainScreen: React.FC<OpeningCurtainScreenProps> = ({
 
       {/* Framed Vertical-Striped Poster Card (Pink Theme) */}
       <div
-        className="relative my-auto shrink-0 w-[94vw] max-w-[680px] rounded-2xl overflow-hidden shadow-[0_24px_60px_-12px_rgba(159,18,57,0.35)] border-[6px] sm:border-[8px] border-rose-400 flex flex-col"
+        className="relative my-auto shrink-0 w-full max-w-[440px] sm:max-w-[470px] rounded-2xl overflow-hidden shadow-[0_24px_60px_-12px_rgba(159,18,57,0.35)] border-[6px] sm:border-[8px] border-rose-400 flex flex-col"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, #ffd6e4 0px, #ffd6e4 24px, #ffe6f0 24px, #ffe6f0 48px)',
@@ -335,7 +335,8 @@ export const OpeningCurtainScreen: React.FC<OpeningCurtainScreenProps> = ({
             </div>
 
             {/* Enlarged AI Background-Removed Cutout Portrait only (no framed photo underneath) */}
-            <div className="relative z-20 mx-auto w-[108%] -ml-[4%] mt-1 sm:mt-2 -mb-14 sm:-mb-16 flex justify-center pointer-events-none">
+            <div className="relative z-20 mx-auto w-[125%] -ml-[12.5%] mt-1 sm:mt-2 -mb-14 sm:-mb-16 flex justify-center pointer-events-none">
+          
               <img
                 src={avatarCutoutSrc}
                 alt={partyInfo.graduateName}
