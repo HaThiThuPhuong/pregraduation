@@ -82,12 +82,8 @@ export function mapDriveFilesToPhotos(
 
   if (cutoutFile) {
     result.avatarCutoutUrl = cutoutFile.url;
-  } else if (avatarFile?.id === ORIGINAL_DRIVE_AVATAR_ID) {
-    result.avatarCutoutUrl = '/images/avatar-cutout.png';
-  } else if (avatarFile && /\.png$/i.test(avatarFile.name)) {
-    result.avatarCutoutUrl = avatarFile.url;
   } else if (avatarFile) {
-    result.avatarCutoutUrl = `/api/avatar-cutout?fileId=${encodeURIComponent(avatarFile.id)}&v=2`;
+    result.avatarCutoutUrl = `/api/avatar-cutout?fileId=${encodeURIComponent(avatarFile.id)}&v=3`;
   }
 
   // 3. Opening screen 2 Polaroids: photo-1 & photo-2

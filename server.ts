@@ -311,15 +311,8 @@ async function startServer() {
       return res.status(400).send('Invalid fileId');
     }
 
-    if (fileId === '1IfJuLHT3J1QwWzoTzNdUBs50BDopJY8t') {
-      const staticCutout = path.resolve(__dirname, 'public', 'images', 'avatar-cutout.png');
-      if (fs.existsSync(staticCutout)) {
-        return res.sendFile(staticCutout);
-      }
-    }
-
     const cutoutsDir = path.resolve(DATA_DIR, 'cutouts');
-    const cachedPng = path.resolve(cutoutsDir, `${fileId}.ai-v2.png`);
+    const cachedPng = path.resolve(cutoutsDir, `${fileId}.ai-v3.png`);
     if (fs.existsSync(cachedPng)) {
       return res.sendFile(cachedPng);
     }
