@@ -67,7 +67,7 @@ export const HostDriveSyncModal: React.FC<HostDriveSyncModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-stone-950/75 backdrop-blur-sm">
-      <div className="bg-white w-full max-w-xl max-h-[90vh] rounded-3xl border border-rose-200 shadow-2xl flex flex-col overflow-hidden">
+      <div className="bg-white w-full max-w-xl max-h-[90dvh] rounded-3xl border border-rose-200 shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
         <div className="px-6 py-4 border-b border-rose-100 flex items-center justify-between gap-3 bg-rose-50/50">
           <div>

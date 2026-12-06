@@ -1,12 +1,15 @@
 import React from 'react';
 
 // 2 Adorable Bunnies hugging onto the letter 'G' and 'Graduation'
-export const BunniesHuggingTitle: React.FC<{ className?: string }> = ({ className = '' }) => (
+export const BunniesHuggingTitle: React.FC<{ className?: string; sizeClassName?: string }> = ({
+  className = '',
+  sizeClassName = 'w-[clamp(4.75rem,17vw,10.75rem)] h-[clamp(4.75rem,17vw,10.75rem)]',
+}) => (
   <svg
     viewBox="0 0 170 160"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className={`w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 drop-shadow-md transition-transform duration-300 hover:scale-105 ${className}`}
+    className={`${sizeClassName} drop-shadow-md transition-transform duration-300 hover:scale-105 ${className}`}
   >
     {/* Big Fluffy White Bunny */}
     <g className="animate-float" style={{ animationDuration: '4s' }}>
@@ -148,12 +151,15 @@ export const BunniesHuggingTitle: React.FC<{ className?: string }> = ({ classNam
 );
 
 // Adorable Kitty clinging and leaning directly over 'Party' on the right
-export const CatHuggingTitle: React.FC<{ className?: string }> = ({ className = '' }) => (
+export const CatHuggingTitle: React.FC<{ className?: string; sizeClassName?: string }> = ({
+  className = '',
+  sizeClassName = 'w-[clamp(4.75rem,17vw,10.75rem)] h-[clamp(4.75rem,17vw,10.75rem)]',
+}) => (
   <svg
     viewBox="0 0 170 160"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className={`w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 drop-shadow-md transition-transform duration-300 hover:scale-105 ${className}`}
+    className={`${sizeClassName} drop-shadow-md transition-transform duration-300 hover:scale-105 ${className}`}
   >
     <g className="animate-float" style={{ animationDuration: '4.2s', animationDelay: '0.3s' }}>
       {/* Cat Left Pointed Ear */}

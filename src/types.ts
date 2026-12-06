@@ -46,3 +46,5 @@ export interface GiftBoxSettings {
   mode: GiftBoxVisibilityMode;
   revealAt: string;
 }
+
+export type SectionId = 'hero' | 'film' | 'calendar' | 'venue' | 'note' | 'rsvp';

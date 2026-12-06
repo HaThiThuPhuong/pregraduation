@@ -151,30 +151,33 @@ export const RsvpFormSection: React.FC<RsvpFormSectionProps> = ({
   };
 
   return (
-    <section id="rsvp-form" className="py-8 sm:py-12 bg-gradient-to-b from-white via-rose-50/60 to-pink-50/40 relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+    <section
+      id="rsvp-form"
+      className="py-6 sm:py-8 lg:py-10 scroll-mt-16 bg-gradient-to-b from-white via-rose-50/60 to-pink-50/40 relative"
+    >
+      <div className="w-full max-w-3xl mx-auto px-3 sm:px-6">
         {/* Header */}
-        <div className="text-center mb-6 sm:mb-8">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal font-wavy text-rose-700 tracking-wide">
+        <div className="text-center mb-2 sm:mb-3.5">
+          <h2 className="text-[clamp(1.65rem,4.5vw,2.65rem)] font-normal font-wavy text-rose-700 tracking-wide leading-[1.35] pt-0.5">
             Xác Nhận Tham Dự
           </h2>
-          <p className="mt-1 text-stone-600 text-xs sm:text-sm max-w-lg mx-auto font-medium">
-            Gửi xác nhận tham dự và đôi dòng lời chúc ấm áp vào <strong className="text-rose-600">Chiếc Hộp Quà Kỷ Niệm 🎁</strong> nhé!
+          <p className="text-stone-600 text-[11px] sm:text-xs max-w-lg mx-auto font-medium">
+            Gửi xác nhận và lời chúc ấm áp vào <strong className="text-rose-600">Chiếc Hộp Quà Kỷ Niệm 🎁</strong> nhé!
           </p>
         </div>
 
         {/* Form Container */}
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-8 border-2 border-rose-200 shadow-md relative overflow-hidden">
+        <div className="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 border-2 border-rose-200 shadow-md relative overflow-hidden">
           {/* Decorative Corner Ribbon */}
-          <div className="absolute top-0 right-0 w-28 h-28 overflow-hidden pointer-events-none">
-            <div className="absolute transform rotate-45 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-[10px] font-bold py-1 right-[-35px] top-[24px] w-[130px] text-center shadow-xs">
+          <div className="hidden sm:block absolute top-0 right-0 w-24 h-24 overflow-hidden pointer-events-none">
+            <div className="absolute transform rotate-45 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-[9px] font-bold py-1 right-[-34px] top-[20px] w-[120px] text-center shadow-xs">
               RSVP 2026
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-2.5 sm:space-y-3">
             {errorMsg && (
-              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-semibold flex items-center gap-2">
+              <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-semibold flex items-center gap-2">
                 <span>⚠️</span>
                 <span>{errorMsg}</span>
               </div>
@@ -182,7 +185,7 @@ export const RsvpFormSection: React.FC<RsvpFormSectionProps> = ({
 
             {/* Field 1: Name */}
             <div>
-              <label htmlFor="guest-name" className="block text-xs sm:text-sm font-bold text-stone-800 mb-2">
+              <label htmlFor="guest-name" className="block text-xs font-bold text-stone-800 mb-1">
                 Tên của bạn <span className="text-rose-500">*</span>
               </label>
               <input
@@ -191,18 +194,18 @@ export const RsvpFormSection: React.FC<RsvpFormSectionProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="VD: Mai Anh, Hoàng Nam (Nhóm bạn thân)..."
-                className="w-full px-4 py-3 rounded-xl border border-rose-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-900 text-sm placeholder:text-stone-400 bg-rose-50/20 transition-all"
+                className="w-full px-3.5 py-2 rounded-xl border border-rose-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-900 text-xs sm:text-sm placeholder:text-stone-400 bg-rose-50/20 transition-all"
                 required
               />
             </div>
 
-            {/* Field 2: Attendance selection */}
+            {/* Field 2: Attendance selection (always 3-col compact row) */}
             <div>
-              <label className="block text-xs sm:text-sm font-bold text-stone-800 mb-2.5">
+              <label className="block text-xs font-bold text-stone-800 mb-1.5">
                 Bạn có thể đến chung vui cùng mình không? <span className="text-rose-500">*</span>
               </label>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
                 {attendanceOptions.map((opt) => {
                   const isSelected = attendance === opt.id;
                   return (
@@ -211,26 +214,26 @@ export const RsvpFormSection: React.FC<RsvpFormSectionProps> = ({
                       key={opt.id}
                       aria-pressed={isSelected}
                       onClick={() => setAttendance(opt.id)}
-                      className={`relative flex flex-col text-left p-4 rounded-2xl border-2 cursor-pointer transition-all ${
+                      className={`relative flex flex-col text-left p-2 sm:p-3 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all ${
                         isSelected
-                          ? 'border-rose-500 bg-rose-50/70 shadow-xs'
+                          ? 'border-rose-500 bg-rose-50/75 shadow-2xs'
                           : 'border-rose-100 hover:border-rose-200 bg-white'
                       }`}
                     >
-                      <div className="w-full flex items-center justify-between mb-1.5">
-                        <span className="text-xl">{opt.icon}</span>
+                      <div className="w-full flex items-center justify-between mb-1">
+                        <span className="text-base sm:text-lg">{opt.icon}</span>
                         <div
-                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                          className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center ${
                             isSelected ? 'border-rose-600 bg-rose-600' : 'border-stone-300'
                           }`}
                         >
                           {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                         </div>
                       </div>
-                      <span className="text-xs sm:text-sm font-bold text-stone-900">
+                      <span className="text-[11px] sm:text-xs font-bold text-stone-900 leading-tight">
                         {opt.label}
                       </span>
-                      <span className="text-[11px] text-stone-500 mt-1 leading-snug">
+                      <span className="hidden sm:block text-[10px] text-stone-500 mt-1 leading-snug">
                         {opt.desc}
                       </span>
                     </button>
@@ -241,72 +244,70 @@ export const RsvpFormSection: React.FC<RsvpFormSectionProps> = ({
 
             {/* Field 3: Wishes */}
             <div>
-              <label htmlFor="guest-wishes" className="block text-xs sm:text-sm font-bold text-stone-800 mb-2">
+              <label htmlFor="guest-wishes" className="block text-xs font-bold text-stone-800 mb-1">
                 Lời chúc gửi tặng tân cử nhân <span className="text-rose-500">*</span>
               </label>
               <textarea
                 id="guest-wishes"
-                rows={3}
+                rows={2}
                 value={wishes}
                 onChange={(e) => setWishes(e.target.value)}
                 placeholder="Gửi đôi dòng tâm tình, lời chúc tốt nghiệp hoặc kỷ niệm đáng nhớ cùng Phương nhé..."
-                className="w-full px-4 py-3 rounded-xl border border-rose-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-900 text-sm placeholder:text-stone-400 bg-rose-50/20 transition-all resize-y"
+                className="w-full px-3.5 py-2 rounded-xl border border-rose-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-900 text-xs sm:text-sm placeholder:text-stone-400 bg-rose-50/20 transition-all resize-none"
                 required
               />
             </div>
 
             {/* Field 4: Choose Wish Paper Color */}
             <div>
-              <label className="block text-xs font-bold text-stone-800 mb-2">
+              <label className="block text-[11px] font-bold text-stone-800 mb-1">
                 Chọn màu giấy thiệp của bạn:
               </label>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 {boxColorOptions.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => setBoxColor(item.id)}
-                    className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border text-[10.5px] sm:text-xs font-bold transition-all cursor-pointer ${
                       boxColor === item.id
-                        ? 'border-rose-500 bg-rose-50 text-rose-800 ring-2 ring-rose-200 shadow-2xs scale-103'
+                        ? 'border-rose-500 bg-rose-50 text-rose-800 ring-1 ring-rose-200 shadow-2xs'
                         : 'border-stone-200 hover:border-stone-300 text-stone-600 bg-white'
                     }`}
                   >
                     <span>{item.icon}</span>
-                    <span className={`w-3.5 h-3.5 rounded-full ${item.bg}`} />
-                    <span>{item.label}</span>
+                    <span className={`w-2.5 h-2.5 rounded-full ${item.bg}`} />
+                    <span>{item.label.replace(/^Giấy\s+/i, '')}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Submit Button */}
-            <div className="pt-2">
+            <div className="pt-0.5">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 sm:py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-70 cursor-pointer"
+                className="w-full py-2.5 sm:py-3 px-5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-70 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
-                    <Sparkles className="w-5 h-5 animate-spin" />
+                    <Sparkles className="w-4 h-4 animate-spin" />
                     <span>Đang gửi xác nhận tham dự...</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <Send className="w-4 h-4" />
                     <span>Gửi xác nhận tham dự 💌</span>
                   </>
                 )}
               </button>
 
-              {/* Personalized message from Thu Phương shown right below submit button */}
               {renderPersonalizedThankYou()}
             </div>
 
-            {/* Conditionally shown only when host turns Gift Box visibility ON or scheduled time arrives */}
             {showGiftBoxButton && onViewGiftBoxes && (
-              <div className="pt-1 text-center animate-fadeIn">
+              <div className="pt-0.5 text-center animate-fadeIn">
                 <button
                   type="button"
                   onClick={onViewGiftBoxes}

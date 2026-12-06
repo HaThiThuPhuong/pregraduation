@@ -210,7 +210,7 @@ export const GiftBoxesModal: React.FC<GiftBoxesModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-stone-950/75 backdrop-blur-md animate-fadeIn">
       {/* Modal Dialog Container */}
-      <div className="bg-gradient-to-b from-rose-50/95 via-pink-50/90 to-white w-full max-w-4xl max-h-[92vh] rounded-[2.5rem] border-2 border-rose-200/90 shadow-2xl flex flex-col overflow-hidden relative">
+      <div className="bg-gradient-to-b from-rose-50/95 via-pink-50/90 to-white w-full max-w-4xl max-h-[92dvh] rounded-[2rem] sm:rounded-[2.5rem] border-2 border-rose-200/90 shadow-2xl flex flex-col overflow-hidden relative">
         {/* Modal Top Bar */}
         <div className="px-5 sm:px-8 pt-5 pb-3 border-b border-rose-100 flex items-center justify-between gap-3 shrink-0 bg-white/70 backdrop-blur-xs">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -303,7 +303,7 @@ export const GiftBoxesModal: React.FC<GiftBoxesModalProps> = ({
           </div>
 
           {/* 3D Gift Box Stage */}
-          <div className="relative w-full flex-1 flex flex-col items-center justify-center my-1 min-h-[420px]">
+          <div className="relative w-full flex-1 flex flex-col items-center justify-center my-1 min-h-[clamp(300px,46dvh,420px)]">
             {!isBoxOpen ? (
               /* Closed Box View */
               <div
@@ -399,7 +399,7 @@ export const GiftBoxesModal: React.FC<GiftBoxesModalProps> = ({
                 </button>
 
                 {/* Stack of Cards */}
-                <div className="relative w-full h-[350px] sm:h-[380px] flex items-center justify-center">
+                <div className="relative w-full h-[clamp(280px,44dvh,380px)] flex items-center justify-center">
                   <div className="absolute -bottom-4 w-48 sm:w-56 h-12 rounded-b-3xl bg-gradient-to-br from-rose-500/80 via-pink-500/70 to-rose-600/80 border-b-2 border-x-2 border-white/40 shadow-xl opacity-60 pointer-events-none z-0 flex items-center justify-center">
                     <div className="w-7 h-full bg-amber-300/60 shadow-2xs" />
                     <span className="absolute bottom-1 text-[9px] font-bold text-white/90 drop-shadow-xs">🎁 Chiếc Hộp Quà Kỷ Niệm</span>
@@ -478,7 +478,7 @@ export const GiftBoxesModal: React.FC<GiftBoxesModalProps> = ({
                             }
                           }}
                           style={style}
-                          className={`absolute w-full max-w-[330px] sm:max-w-[390px] h-[320px] sm:h-[350px] rounded-[2.5rem] p-5 sm:p-6 select-none ${
+                          className={`absolute w-[min(84vw,390px)] h-[clamp(260px,40dvh,350px)] rounded-[2rem] sm:rounded-[2.5rem] p-4 sm:p-6 select-none ${
                             paper.bg
                           } border-2 ${paper.border} ${paper.shadow} ${
                             isTop
@@ -628,12 +628,12 @@ export const GiftBoxesModal: React.FC<GiftBoxesModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3 border-t border-rose-100 flex items-center justify-between text-xs text-stone-500 bg-white/60">
+        <div className="px-4 sm:px-6 py-3 border-t border-rose-100 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 bg-white/60">
           <span>💌 Chiếc hộp quà kỷ niệm lưu giữ khoảnh khắc thanh xuân rực rỡ</span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold transition-colors cursor-pointer"
+            className="px-4 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold transition-colors cursor-pointer ml-auto"
           >
             Đóng lại
           </button>
@@ -642,13 +642,13 @@ export const GiftBoxesModal: React.FC<GiftBoxesModalProps> = ({
 
       {/* Detail Full Card Reading View Modal */}
       {activeDetailCard && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
           {(() => {
             const paper = getPaperColorStyle(activeDetailCard.boxColor);
             const isLiked = likedCardIds.has(activeDetailCard.id);
             return (
               <div
-                className={`max-w-lg w-full rounded-[2.5rem] p-6 sm:p-8 ${paper.bg} border-2 ${paper.border} ${paper.shadow} relative text-left`}
+                className={`max-w-lg w-full max-h-[90dvh] overflow-y-auto rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 ${paper.bg} border-2 ${paper.border} ${paper.shadow} relative text-left`}
               >
                 <div
                   className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-0.5 ${paper.washiTape} shadow-xs rounded-xs flex items-center justify-center`}

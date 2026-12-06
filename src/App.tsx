@@ -11,7 +11,7 @@ import { HeartfeltNoteSection } from './components/HeartfeltNoteSection';
 import { Footer } from './components/Footer';
 import { HostDriveSyncModal } from './components/HostDriveSyncModal';
 import { DEFAULT_PARTY_INFO, FILM_PHOTOS, INITIAL_RSVP_LIST } from './data/defaultData';
-import { PartyInfo, RsvpRecord, FilmPhoto, GiftBoxSettings } from './types';
+import { PartyInfo, RsvpRecord, FilmPhoto, GiftBoxSettings, SectionId } from './types';
 import { Sparkles } from 'lucide-react';
 import { fetchDrivePhotos } from './utils/driveSync';
 import { soundManager } from './utils/audio';
@@ -93,6 +93,7 @@ export default function App() {
     }
   });
 
+  const [activeSection, setActiveSection] = useState<SectionId>('hero');
   const [showOpeningCurtain, setShowOpeningCurtain] = useState(true);
   const [newlyAddedId, setNewlyAddedId] = useState<string | null>(null);
   const [isGiftModalOpen, setIsGiftModalOpen] = useState(() => {
@@ -318,8 +319,57 @@ export default function App() {
     return () => window.removeEventListener('hashchange', checkHash);
   }, []);
 
+  const SECTION_DOM_IDS: Record<SectionId, string> = {
+    hero: 'hero',
+    film: 'film-strip',
+    calendar: 'graduation-calendar',
+    venue: 'venue-details',
+    note: 'heartfelt-note',
+    rsvp: 'rsvp-form',
+  };
+
+  // Highlight active nav tab smoothly as user scrolls up/down
+  useEffect(() => {
+    if (showOpeningCurtain) return;
+
+    const entries = Object.entries(SECTION_DOM_IDS) as [SectionId, string][];
+    const observer = new IntersectionObserver(
+      (observed) => {
+        const visible = observed
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible) {
+          const match = entries.find(([, domId]) => domId === visible.target.id);
+          if (match) {
+            setActiveSection(match[0]);
+          }
+        }
+      },
+      {
+        rootMargin: '-25% 0px -45% 0px',
+        threshold: [0.15, 0.4, 0.7],
+      }
+    );
+
+    entries.forEach(([, domId]) => {
+      const el = document.getElementById(domId);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [showOpeningCurtain]);
+
+  const scrollToSection = (section: SectionId) => {
+    setActiveSection(section);
+    const el = document.getElementById(SECTION_DOM_IDS[section]);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const handleScrollToRsvp = () => {
-    document.getElementById('rsvp-form')?.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('rsvp');
   };
 
   const handleAddRsvp = async (newRecord: RsvpRecord) => {
@@ -355,8 +405,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-rose-50/30 text-stone-800 flex flex-col font-sans selection:bg-rose-200 selection:text-rose-900 relative">
-      {/* Auto-opening Pre-Entry Curtain Page */}
+    <div className="min-h-screen bg-rose-50/30 text-stone-800 flex flex-col font-sans selection:bg-rose-200 selection:text-rose-900 relative overflow-x-clip">
+      {/* Auto-opening Pre-Entry Curtain Page (stays locked to 1 viewport) */}
       {showOpeningCurtain && (
         <OpeningCurtainScreen
           partyInfo={partyInfo}
@@ -373,30 +423,28 @@ export default function App() {
         </div>
       )}
 
-      {/* Top Bar Header */}
-      <HeaderNav />
+      {/* Sticky Top Header + Mobile Quick Switcher */}
+      <HeaderNav
+        activeSection={activeSection}
+        onSelectSection={scrollToSection}
+      />
 
-      {/* Main Single-Page Content Area */}
+      {/* Condensed Full-Screen-Framed Sections (Scrollable up & down across all sections) */}
       <main className="flex-1">
-        {/* 1. Hero & Invitation Section */}
         <HeroSection
           partyInfo={partyInfo}
           onScrollToRsvp={handleScrollToRsvp}
+          onNavigateSection={scrollToSection}
         />
 
-        {/* 2. Film Strip Running Left-to-Right (above Calendar) */}
         <FilmStripSection photos={filmPhotos} />
 
-        {/* 3. December 2026 Calendar & Schedule Notes */}
         <CalendarSection partyInfo={partyInfo} />
 
-        {/* 4. Venue Details & Direct Google Maps Navigation */}
         <DetailsAndMapSection partyInfo={partyInfo} />
 
-        {/* 5. Personal Heartfelt Message & Picture-in-Picture Photo */}
         <HeartfeltNoteSection partyInfo={partyInfo} ilyPhotos={ilyPhotos} />
 
-        {/* 6. RSVP Form & Wish Writing */}
         <RsvpFormSection
           onAddRsvp={handleAddRsvp}
           showGiftBoxButton={isGiftBoxVisibleOnUi}
@@ -405,7 +453,7 @@ export default function App() {
         />
       </main>
 
-      {/* Footer */}
+      {/* Compact Single-Row Footer */}
       <Footer
         partyInfo={partyInfo}
         onOpenHostDriveSync={() => setIsHostSyncOpen(true)}

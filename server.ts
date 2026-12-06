@@ -4,10 +4,8 @@ import fs from 'fs';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import * as XLSX from 'xlsx';
-import { removeBackground } from '@imgly/background-removal-node';
 
 const require = createRequire(import.meta.url);
-const sharp = require('sharp');
 const inFlightCutouts = new Map<string, Promise<Buffer | null>>();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,15 +31,19 @@ const DEFAULT_INITIAL_WISHES: RsvpWish[] = [];
 
 // Ensure data directory and files exist
 function ensureDataStore() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(path.resolve(__dirname, 'public'))) {
-    fs.mkdirSync(path.resolve(__dirname, 'public'), { recursive: true });
-  }
-  if (!fs.existsSync(WISHES_FILE)) {
-    fs.writeFileSync(WISHES_FILE, JSON.stringify(DEFAULT_INITIAL_WISHES, null, 2), 'utf-8');
-    generateExcelFile(DEFAULT_INITIAL_WISHES);
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(path.resolve(__dirname, 'public'))) {
+      fs.mkdirSync(path.resolve(__dirname, 'public'), { recursive: true });
+    }
+    if (!fs.existsSync(WISHES_FILE)) {
+      fs.writeFileSync(WISHES_FILE, JSON.stringify(DEFAULT_INITIAL_WISHES, null, 2), 'utf-8');
+      generateExcelFile(DEFAULT_INITIAL_WISHES);
+    }
+  } catch (err) {
+    console.warn('Data store init warning:', err);
   }
 }
 
@@ -333,6 +335,8 @@ async function startServer() {
 
           const imgBuffer = Buffer.from(await imgRes.arrayBuffer());
 
+          const sharp = require('sharp');
+
           // Normalize orientation & resize oversized uploads cleanly before AI segmentation
           const normBuf = await sharp(imgBuffer)
             .rotate()
@@ -341,7 +345,7 @@ async function startServer() {
             .toBuffer();
 
           // Check if the uploaded PNG already has transparent alpha background
-          const { data: normData, info: normInfo } = await sharp(normBuf)
+          const { data: normData } = await sharp(normBuf)
             .ensureAlpha()
             .raw()
             .toBuffer({ resolveWithObject: true });
@@ -358,6 +362,7 @@ async function startServer() {
           if (hasExistingAlpha) {
             cutoutBuf = normBuf;
           } else {
+            const { removeBackground } = await import('@imgly/background-removal-node');
             const inputBlob = new Blob([normBuf], { type: 'image/png' });
             const resultBlob = await removeBackground(inputBlob, {
               model: 'medium',

@@ -26,44 +26,45 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
     const yOffset = Math.round(Math.sin(progress + Math.PI / 2) * -32);
     const rotation = (Math.sin(progress + Math.PI / 2) * -6).toFixed(1);
 
-    if (yOffset <= -20) return `translate-y-[-30px] -rotate-5`;
-    if (yOffset <= -8) return `translate-y-[-12px] -rotate-2`;
-    if (yOffset <= 12) return `translate-y-[12px] rotate-2`;
-    if (yOffset > 12) return `translate-y-[32px] rotate-5`;
+    if (yOffset <= -20) return `translate-y-[-16px] sm:translate-y-[-30px] -rotate-5`;
+    if (yOffset <= -8) return `translate-y-[-8px] sm:translate-y-[-12px] -rotate-2`;
+    if (yOffset <= 12) return `translate-y-[8px] sm:translate-y-[12px] rotate-2`;
+    if (yOffset > 12) return `translate-y-[18px] sm:translate-y-[32px] rotate-5`;
     return `translate-y-0 rotate-0`;
   };
 
   return (
-    <section id="film-strip" className="py-10 sm:py-16 relative overflow-hidden bg-gradient-to-b from-white via-rose-50/60 to-white">
+    <section
+      id="film-strip"
+      className="py-6 sm:py-8 lg:py-10 scroll-mt-16 relative overflow-hidden bg-gradient-to-b from-white via-rose-50/60 to-white"
+    >
       {/* Background ambient pastel glow */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-80 bg-pink-200/35 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-80 bg-rose-200/35 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-64 bg-pink-200/35 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-80 h-64 bg-rose-200/35 rounded-full blur-3xl" />
       </div>
 
       {/* Section Header */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-8 sm:mb-12 text-center relative z-10">
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-normal font-wavy text-rose-700 tracking-wide leading-tight">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 mb-3 sm:mb-5 text-center relative z-10">
+        <h2 className="text-[clamp(1.75rem,4.5vw,3rem)] font-normal font-wavy text-rose-700 tracking-wide leading-[1.35] pt-0.5">
           Dải Phim Kỷ Niệm
         </h2>
-        <p className="mt-2 text-stone-600 text-xs sm:text-sm max-w-lg mx-auto font-medium">
-          Những khoảnh khắc thanh xuân rực rỡ nhất ✨
-        </p>
-
-        {/* Play / Pause button */}
-        <div className="mt-4 flex items-center justify-center">
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <p className="text-stone-600 text-xs sm:text-sm font-medium">
+            Những khoảnh khắc thanh xuân rực rỡ nhất ✨
+          </p>
           <button
             onClick={() => setIsPaused(!isPaused)}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-50 shadow-2xs transition-all hover:scale-103 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-rose-200 text-[11px] font-semibold text-rose-700 hover:bg-rose-50 shadow-2xs transition-all cursor-pointer"
           >
             {isPaused ? (
               <>
-                <Play className="w-3.5 h-3.5 text-rose-600 fill-current" />
+                <Play className="w-3 h-3 text-rose-600 fill-current" />
                 <span>Tiếp tục</span>
               </>
             ) : (
               <>
-                <Pause className="w-3.5 h-3.5 text-rose-600" />
+                <Pause className="w-3 h-3 text-rose-600" />
                 <span>Tạm dừng</span>
               </>
             )}
@@ -71,14 +72,8 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
         </div>
       </div>
 
-      {/* =========================================================================
-          DẢI LỤA PHIM CONG CONG (WAVY SILK RIBBON TRACK)
-          - Đỉnh và đáy có đường viền lụa sóng uốn lượn SVG bồng bềnh
-          - Mỗi khung phim uốn cong mềm mại (rounded-[2.75rem], không vuông góc)
-          - Nối giữa các khung phim là dải ruy băng lụa satin uốn lượn (SVG ribbon connectors)
-          - Uốn lượn hình sin theo độ cao -32px đến +36px và xoay mềm mại -6deg đến +6deg
-          ========================================================================= */}
-      <div className="w-full relative py-12 sm:py-16 select-none overflow-hidden">
+      {/* DẢI LỤA PHIM CONG CONG (WAVY SILK RIBBON TRACK) */}
+      <div className="w-full relative py-7 sm:py-9 select-none overflow-hidden">
         
         {/* Đường lụa sóng uốn lượn phía TRÊN (Top Silk Ribbon Wave SVG) */}
         <div className="w-full h-10 overflow-hidden absolute top-0 left-0 right-0 pointer-events-none opacity-85 z-10">
@@ -131,8 +126,8 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
                       </div>
                     </div>
 
-                    {/* THÂN KHUNG PHIM DẢI LỤA: BO TRÒN TỐI ĐA (rounded-[2.75rem]), VIỀN SATIN HỒNG MỀM MẠI */}
-                    <div className="w-64 sm:w-72 p-4 rounded-[2.75rem] bg-gradient-to-b from-white via-rose-50/95 to-pink-100/85 border-2 border-rose-200/90 shadow-[0_16px_36px_-8px_rgba(244,63,94,0.22)] group-hover:border-rose-400 group-hover:shadow-[0_20px_40px_-6px_rgba(244,63,94,0.35)] transition-all duration-300">
+                    {/* THÂN KHUNG PHIM DẢI LỤA */}
+                    <div className="w-[min(56vw,14.5rem)] sm:w-60 p-3 rounded-[2rem] sm:rounded-[2.35rem] bg-gradient-to-b from-white via-rose-50/95 to-pink-100/85 border-2 border-rose-200/90 shadow-[0_14px_30px_-8px_rgba(244,63,94,0.22)] group-hover:border-rose-400 transition-all duration-300">
                       
                       {/* Đỉnh khung: Đường viền uốn cong mềm mại với hàng hạt ngọc trai (thay vì đường thẳng gãy góc) */}
                       <div className="flex items-center justify-between px-3 pt-1 pb-2">
@@ -305,16 +300,16 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
 
       {/* Lightbox Modal phóng to ảnh khi click */}
       {selectedPhoto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/75 backdrop-blur-sm animate-fadeIn">
-          <div className="relative max-w-2xl w-full bg-white rounded-[2.5rem] overflow-hidden border-2 border-rose-300 shadow-2xl p-5 sm:p-7 text-stone-900 animate-scaleUp">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-stone-950/75 backdrop-blur-sm animate-fadeIn">
+          <div className="relative max-w-2xl w-full max-h-[92dvh] overflow-y-auto bg-white rounded-[2rem] sm:rounded-[2.5rem] border-2 border-rose-300 shadow-2xl p-4 sm:p-7 text-stone-900 animate-scaleUp">
             <button
               onClick={() => setSelectedPhoto(null)}
-              className="absolute top-4 right-4 p-2 rounded-full bg-rose-100 hover:bg-rose-200 text-stone-600 hover:text-stone-900 transition-colors z-10 cursor-pointer"
+              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-2 rounded-full bg-rose-100 hover:bg-rose-200 text-stone-600 hover:text-stone-900 transition-colors z-10 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="aspect-4/3 w-full rounded-[2rem] overflow-hidden bg-rose-50 mb-4 border border-rose-200">
+            <div className="aspect-4/3 max-h-[54dvh] w-full rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden bg-rose-50 mb-4 border border-rose-200">
               <img
                 src={selectedPhoto.imageUrl}
                 alt={selectedPhoto.caption}

@@ -151,32 +151,32 @@ export const CalendarSection: React.FC<CalendarSectionProps> = ({ partyInfo }) =
   return (
     <section
       id="graduation-calendar"
-      className="py-10 sm:py-14 bg-gradient-to-b from-rose-50/50 via-pink-50/35 to-rose-50/30 relative overflow-hidden"
+      className="py-6 sm:py-8 lg:py-10 scroll-mt-16 bg-gradient-to-b from-rose-50/50 via-pink-50/35 to-rose-50/30 relative"
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-2xl md:max-w-3xl mx-auto px-3 sm:px-6">
         {/* Slightly tilted tear-off notepad paper sheet */}
-        <div className="relative sm:-rotate-[1deg] transition-transform duration-300">
+        <div className="relative sm:-rotate-[0.75deg] transition-transform duration-300">
           {/* Main Cream Paper Sheet (top + middle) */}
-          <div className="bg-[#fdfaf2] rounded-t-3xl border-x border-t border-rose-200/80 shadow-[0_18px_42px_-12px_rgba(190,18,60,0.16)] px-5 sm:px-9 pt-4 pb-6 relative">
-            {/* Punched Binder Holes & Top Slots (like a tear-off desk calendar) */}
+          <div className="bg-[#fdfaf2] rounded-t-3xl border-x border-t border-rose-200/80 shadow-[0_14px_36px_-12px_rgba(190,18,60,0.16)] px-4 sm:px-7 pt-3 pb-3.5 relative">
+            {/* Punched Binder Holes & Top Slots */}
             <div
-              className="flex items-center justify-between px-4 sm:px-10 mb-4"
+              className="flex items-center justify-between px-2 min-[380px]:px-4 sm:px-10 mb-2"
               aria-hidden="true"
             >
               {Array.from({ length: 7 }).map((_, idx) => (
                 <div key={idx} className="flex flex-col items-center">
-                  <div className="w-[3px] h-4 -mt-4 bg-rose-400/80" />
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-rose-600/85 shadow-inner border border-rose-700/20" />
+                  <div className="w-[3px] h-3 -mt-3 bg-rose-400/80" />
+                  <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-rose-600/85 shadow-inner border border-rose-700/20" />
                 </div>
               ))}
             </div>
 
             {/* Paper Header Title */}
-            <div className="text-center mb-5">
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-rose-700 uppercase">
+            <div className="text-center mb-2.5 sm:mb-3.5">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-rose-700 uppercase">
                 THÁNG 12 · 2026
               </h2>
-              <p className="text-xs sm:text-sm font-bold tracking-[0.16em] text-stone-800 uppercase mt-1">
+              <p className="text-[11px] sm:text-xs font-bold tracking-[0.16em] text-stone-800 uppercase mt-0.5">
                 LỊCH HẸN TỐT NGHIỆP · {partyInfo.nickname}
               </p>
             </div>
@@ -216,10 +216,10 @@ export const CalendarSection: React.FC<CalendarSectionProps> = ({ partyInfo }) =
                 </div>
 
                 {/* Calendar Dates Grid */}
-                <div className="grid grid-cols-7 gap-y-1.5 gap-x-1 text-center">
+                <div className="grid grid-cols-7 gap-y-1 gap-x-1 text-center">
                   {DECEMBER_2026_CELLS.map((day, idx) => {
                     if (day === null) {
-                      return <div key={`empty-${idx}`} className="h-9 sm:h-10" />;
+                      return <div key={`empty-${idx}`} className="h-7 sm:h-9" />;
                     }
 
                     const isTargetDay = day === 13;
@@ -233,12 +233,12 @@ export const CalendarSection: React.FC<CalendarSectionProps> = ({ partyInfo }) =
                           type="button"
                           onClick={handleDay13Click}
                           aria-label="Ngày 13 tháng 12 - 15:10 Trao bằng tốt nghiệp và 17:00 Chụp ảnh kỷ niệm"
-                          className="relative h-9 sm:h-10 flex items-center justify-center group cursor-pointer focus-visible:outline-2 focus-visible:outline-rose-600 rounded-full"
+                          className="relative h-7 sm:h-9 flex items-center justify-center group cursor-pointer focus-visible:outline-2 focus-visible:outline-rose-600 rounded-full"
                         >
                           {/* Hand-drawn SVG Heart Circle around 13 */}
                           <svg
                             viewBox="0 0 100 92"
-                            className="absolute inset-0 w-full h-full scale-[1.3] pointer-events-none overflow-visible"
+                            className="absolute inset-0 w-full h-full scale-[1.25] pointer-events-none overflow-visible"
                             fill="none"
                             aria-hidden="true"
                           >
@@ -258,7 +258,7 @@ export const CalendarSection: React.FC<CalendarSectionProps> = ({ partyInfo }) =
                             />
                           </svg>
 
-                          <span className="relative z-10 text-base sm:text-lg font-extrabold text-rose-800 tabular-nums">
+                          <span className="relative z-10 text-sm sm:text-base font-extrabold text-rose-800 tabular-nums">
                             13
                           </span>
                         </button>
@@ -268,7 +268,7 @@ export const CalendarSection: React.FC<CalendarSectionProps> = ({ partyInfo }) =
                     return (
                       <div
                         key={day}
-                        className={`h-9 sm:h-10 flex items-center justify-center text-sm sm:text-base font-medium tabular-nums select-none ${
+                        className={`h-7 sm:h-9 flex items-center justify-center text-xs sm:text-sm font-medium tabular-nums select-none ${
                           isSunday ? 'text-rose-700/80 font-semibold' : 'text-stone-800'
                         }`}
                       >
@@ -328,23 +328,23 @@ export const CalendarSection: React.FC<CalendarSectionProps> = ({ partyInfo }) =
                   </svg>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-1 sm:gap-7">
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-1 sm:gap-7">
                   {/* Note 1 */}
                   <div ref={note1510Ref} className="text-center sm:text-left sm:pl-3">
-                    <p className="font-handwriting text-xl sm:text-2xl font-bold text-rose-700 leading-tight">
+                    <p className="font-handwriting text-[clamp(1.05rem,4.5vw,1.35rem)] sm:text-2xl font-bold text-rose-700 leading-tight">
                       15:10 - 16:40
                     </p>
-                    <p className="font-handwriting text-lg sm:text-[1.45rem] font-bold text-rose-800 leading-snug">
+                    <p className="font-handwriting text-[clamp(0.95rem,4vw,1.25rem)] sm:text-[1.45rem] font-bold text-rose-800 leading-snug">
                       Trao bằng tốt nghiệp 🎓
                     </p>
                   </div>
 
                   {/* Note 2 */}
                   <div ref={note1700Ref} className="text-center sm:text-left sm:pl-3">
-                    <p className="font-handwriting text-xl sm:text-2xl font-bold text-rose-700 leading-tight">
+                    <p className="font-handwriting text-[clamp(1.05rem,4.5vw,1.35rem)] sm:text-2xl font-bold text-rose-700 leading-tight">
                       17:00
                     </p>
-                    <p className="font-handwriting text-lg sm:text-[1.45rem] font-bold text-rose-800 leading-snug">
+                    <p className="font-handwriting text-[clamp(0.95rem,4vw,1.25rem)] sm:text-[1.45rem] font-bold text-rose-800 leading-snug">
                       Chụp ảnh kỷ niệm 📸
                     </p>
                   </div>

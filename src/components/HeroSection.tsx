@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Clock, MapPin, Sparkles, Navigation, Heart, Share2, Check } from 'lucide-react';
-import { PartyInfo } from '../types';
+import { PartyInfo, SectionId } from '../types';
 import { fireCelebrationConfetti } from '../utils/confetti';
 import { BunniesHuggingTitle, CatHuggingTitle } from './TitleCharacters';
 
 interface HeroSectionProps {
   partyInfo: PartyInfo;
   onScrollToRsvp: () => void;
-  onScrollToGifts?: () => void;
+  onNavigateSection?: (section: SectionId) => void;
 }
 
 interface TimeRemaining {
@@ -21,6 +21,7 @@ interface TimeRemaining {
 export const HeroSection: React.FC<HeroSectionProps> = ({
   partyInfo,
   onScrollToRsvp,
+  onNavigateSection,
 }) => {
   const [copiedLink, setCopiedLink] = useState(false);
   const [timeLeft, setTimeLeft] = useState<TimeRemaining>({
@@ -31,7 +32,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     isPast: false,
   });
 
-  // Calculate live countdown
   useEffect(() => {
     const updateCountdown = () => {
       const target = new Date(partyInfo.targetDateIso).getTime();
@@ -56,7 +56,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => clearInterval(interval);
   }, [partyInfo.targetDateIso]);
 
-  // Handle share / copy link
   const handleShare = async () => {
     fireCelebrationConfetti();
     if (navigator.clipboard) {
@@ -66,7 +65,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }
   };
 
-  // Google Calendar Link generator
   const createGoogleCalendarUrl = () => {
     const title = encodeURIComponent(`Lễ Tốt Nghiệp - ${partyInfo.graduateName}`);
     const details = encodeURIComponent(
@@ -78,88 +76,69 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   return (
-    <section id="hero" className="relative overflow-hidden pt-3 pb-8 sm:py-10">
-      {/* Background soft pink gradient aura directly on page */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-full pointer-events-none -z-10">
-        <div className="absolute top-4 left-12 w-80 h-80 bg-rose-200/40 rounded-full blur-3xl" />
-        <div className="absolute top-12 right-12 w-96 h-96 bg-pink-300/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-6 left-1/3 w-72 h-72 bg-amber-100/40 rounded-full blur-2xl" />
+    <section
+      id="hero"
+      className="relative pt-4 pb-6 sm:pt-6 sm:pb-8 lg:min-h-[min(calc(100dvh-3.5rem),660px)] lg:flex lg:flex-col lg:justify-center scroll-mt-16"
+    >
+      {/* Background soft pink gradient aura */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-full">
+          <div className="absolute top-2 left-10 w-64 h-64 bg-rose-200/35 rounded-full blur-3xl" />
+          <div className="absolute top-8 right-10 w-72 h-72 bg-pink-300/25 rounded-full blur-3xl" />
+        </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* =========================================================================
-            1. ĐẨY CHỮ "GRADUATION PARTY" LÊN TRÊN CÙNG, Ở GIỮA TRANG
-               - Chữ nét thanh, uyển chuyển (Dancing Script calligraphy)
-               - Bên cạnh là 2 con thỏ (trái) và con mèo (phải) bám vào chữ!
-            ========================================================================= */}
-        <div className="text-center mx-auto mb-6 sm:mb-8 pt-1">
-          {/* Badge nhỏ xinh xắn */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-rose-200/80 shadow-2xs text-rose-700 text-xs font-semibold backdrop-blur-xs mb-2">
-            <span className="text-sm">🌸</span>
-            <span>THƯ MỜI LỄ TỐT NGHIỆP TRỌNG THỂ</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
-            <span className="text-rose-800 font-bold">{partyInfo.classYear}</span>
-            <span className="text-sm">🎓</span>
-          </div>
+      <div className="w-full max-w-5xl mx-auto px-3 sm:px-6">
+        {/* 1. COMPACT TOP TITLE BANNER */}
+        <div className="text-center mx-auto mb-2 sm:mb-4">
+          <p className="text-[10px] sm:text-xs font-bold tracking-[0.14em] uppercase text-rose-600 mb-2 sm:mb-3">
+            🌸 Thư Mời Lễ Tốt Nghiệp · {partyInfo.classYear} 🎓
+          </p>
 
-          {/* CHỮ GRADUATION PARTY NÉT THANH VỚI THỎ VÀ MÈO BÁM TRỰC TIẾP VÀO CHỮ */}
-          <div className="relative inline-flex items-center justify-center my-3 sm:my-5">
-            {/* 2 Con thỏ to, bám trực tiếp đè móng lên chữ 'Graduation' bên trái */}
-            <div className="absolute -left-6 sm:-left-12 md:-left-14 -top-12 sm:-top-18 md:-top-22 z-20 pointer-events-none select-none">
-              <BunniesHuggingTitle />
+          <div className="relative inline-flex items-center justify-center max-w-full">
+            <div className="absolute -left-[clamp(0.5rem,2vw,2rem)] -top-[clamp(1rem,2.8vw,2.1rem)] z-20 pointer-events-none select-none">
+              <BunniesHuggingTitle sizeClassName="w-[clamp(3.25rem,9.5vw,6.25rem)] h-[clamp(3.25rem,9.5vw,6.25rem)]" />
             </div>
 
-            {/* Chữ Graduation Party phông uốn lượn mềm mại uyển chuyển */}
-            <h1 className="font-wavy text-6xl sm:text-8xl md:text-9xl font-normal tracking-wide px-4 sm:px-8 py-2 leading-none select-none relative z-10">
-              <span className="bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 bg-clip-text text-transparent drop-shadow-2xs">
+            <h1 className="font-wavy text-[clamp(2rem,6.2vw,4.35rem)] font-normal tracking-wide px-[clamp(1.25rem,4vw,2.5rem)] py-1 leading-[1.3] select-none relative z-10 whitespace-nowrap">
+              <span className="inline-block py-1 px-2 bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 bg-clip-text text-transparent drop-shadow-2xs">
                 Graduation Party
               </span>
             </h1>
 
-            {/* Con mèo to, bám trực tiếp đè móng lên chữ 'Party' bên phải */}
-            <div className="absolute -right-6 sm:-right-12 md:-right-14 -top-12 sm:-top-18 md:-top-22 z-20 pointer-events-none select-none">
-              <CatHuggingTitle />
+            <div className="absolute -right-[clamp(0.5rem,2vw,2rem)] -top-[clamp(1rem,2.8vw,2.1rem)] z-20 pointer-events-none select-none">
+              <CatHuggingTitle sizeClassName="w-[clamp(3.25rem,9.5vw,6.25rem)] h-[clamp(3.25rem,9.5vw,6.25rem)]" />
             </div>
           </div>
 
-          {/* Dòng giới thiệu tân cử nhân in thanh thoát bên dưới tiêu đề */}
-          <p className="text-stone-600 text-xs sm:text-sm font-medium mt-1">
-            Tân Cử Nhân: <strong className="text-rose-700 font-bold tracking-wider [word-spacing:0.45rem]">{partyInfo.graduateName}</strong> · {partyInfo.schoolName}
+          <p className="text-stone-600 text-[11px] sm:text-xs font-medium -mt-1 truncate">
+            Tân Cử Nhân:{' '}
+            <strong className="text-rose-700 font-bold tracking-wider [word-spacing:0.25rem]">
+              {partyInfo.graduateName}
+            </strong>{' '}
+            · {partyInfo.schoolName}
           </p>
         </div>
 
-        {/* =========================================================================
-            2. PHẦN BÊN DƯỚI CHIA LÀM 2 BÊN IN TRỰC TIẾP TRÊN TRANG (KHÔNG KHUNG HỘP):
-            - BÊN TRÁI: ẢNH KIỂU DÁN POLAROID (WASHI TAPE & SHADOW)
-            - BÊN PHẢI: LỜI NHẮN, THỜI GIAN, ĐỊA ĐIỂM, ĐẾM NGƯỢC, NÚT HÀNH ĐỘNG
-            ========================================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          {/* BÊN TRÁI (md:col-span-5): CẢNH VẪN NHỎ & VỪA KHUNG POLAROID, CHỈ CẮT NỀN NGƯỜI PHÓNG TO ĐÈ LÊN */}
-          <div className="md:col-span-5 flex justify-center pt-24 sm:pt-28">
-            <div className="relative w-full max-w-[310px] sm:max-w-[330px] group">
-              
-              {/* Băng dính Washi Tape DÁN GÓC TRÊN BÊN TRÁI */}
-              <div className="absolute -top-3.5 -left-4 z-10 w-24 h-7 washi-tape-pink rounded-xs -rotate-12 flex items-center justify-center">
-                <span className="text-[10px] font-black text-rose-800 tracking-widest uppercase">
+        {/* 2. COMPACT SINGLE-SCREEN LAYOUT */}
+        <div className="grid grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center">
+          {/* LEFT: 2-Layer Polaroid Cutout Avatar (5 cols on mobile, 4 cols on md+) */}
+          <div className="col-span-5 md:col-span-4 flex flex-col items-center pt-[clamp(2.25rem,8vw,4rem)] md:pt-[clamp(2.75rem,5.5vw,4rem)]">
+            <div className="relative w-full max-w-[160px] sm:max-w-[220px] md:max-w-[250px] group">
+              <div className="hidden sm:flex absolute -top-2.5 -left-3 z-10 w-18 h-5 washi-tape-pink rounded-xs -rotate-12 items-center justify-center">
+                <span className="text-[8.5px] font-black text-rose-800 tracking-widest uppercase">
                   GRAD 2026
                 </span>
               </div>
-
-              {/* Băng dính Washi Tape DÁN GÓC TRÊN BÊN PHẢI */}
-              <div className="absolute -top-3.5 -right-4 z-10 w-24 h-7 washi-tape-cream rounded-xs rotate-12 flex items-center justify-center">
-                <span className="text-[10px] font-black text-amber-800 tracking-widest uppercase">
+              <div className="hidden sm:flex absolute -top-2.5 -right-3 z-10 w-18 h-5 washi-tape-cream rounded-xs rotate-12 items-center justify-center">
+                <span className="text-[8.5px] font-black text-amber-800 tracking-widest uppercase">
                   MEMORIES ✨
                 </span>
               </div>
 
-              {/* TẤM ẢNH POLAROID (overflow-visible để người tách nền trồi to ra khỏi khung) */}
-              <div className="p-3.5 sm:p-4 bg-white rounded-2xl pasted-photo-shadow transform -rotate-2 group-hover:rotate-0 transition-transform duration-500 border border-stone-100 relative overflow-visible">
-                
-                {/* Vùng khung ảnh tỷ lệ 3:4 */}
+              <div className="p-2 sm:p-3 bg-white rounded-xl sm:rounded-2xl pasted-photo-shadow transform -rotate-2 group-hover:rotate-0 transition-transform duration-500 border border-stone-100 relative overflow-visible">
                 <div className="relative aspect-3/4 overflow-visible">
-                  {/* LỚP 1 (Ở DƯỚI TRONG KHUNG): Ảnh gốc giữ nguyên cảnh nhỏ & vừa vặn gọn trong khung Polaroid */}
-                  <div className="absolute inset-0 rounded-xl overflow-hidden bg-gradient-to-b from-rose-200 via-pink-100 to-rose-50 shadow-inner">
+                  <div className="absolute inset-0 rounded-lg sm:rounded-xl overflow-hidden bg-gradient-to-b from-rose-200 via-pink-100 to-rose-50 shadow-inner">
                     <img
                       src={partyInfo.avatarUrl || '/images/avatar.jpg'}
                       alt=""
@@ -170,279 +149,262 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <div className="absolute inset-0 bg-gradient-to-tr from-rose-400/10 via-transparent to-white/15 pointer-events-none" />
                   </div>
 
-                  {/* Hoa 6 cánh trang trí mềm mại giống ảnh mẫu */}
-                  <svg
-                    viewBox="0 0 40 40"
-                    className="absolute top-6 right-3 w-8 h-8 z-[25] text-pink-200/90 drop-shadow-xs pointer-events-none"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <g transform="translate(20,20)">
-                      {[0, 60, 120, 180, 240, 300].map((deg) => (
-                        <ellipse key={deg} cx="0" cy="-10" rx="3.2" ry="7.5" transform={`rotate(${deg})`} />
-                      ))}
-                    </g>
-                  </svg>
-
-                  {/* LỚP 2 (AI TÁCH NỀN CHỈ LẤY NGƯỜI, PHÓNG TO ĐÈ LÊN TRÊN KHUNG): Vượt lên trên & hai bên, cắt gọn ở mép dưới */}
-                  <div className="absolute inset-x-[-18%] -top-52 sm:-top-60 bottom-0 overflow-hidden rounded-b-xl z-20 pointer-events-none flex items-end justify-center">
+                  {/* Proportional Layer-2 Cutout */}
+                  <div className="absolute inset-x-[-14%] -top-[42%] bottom-0 overflow-hidden rounded-b-lg sm:rounded-b-xl z-20 pointer-events-none flex items-end justify-center">
                     <img
                       src={partyInfo.avatarCutoutUrl || '/images/avatar-cutout.png'}
                       alt={`Ảnh tốt nghiệp của ${partyInfo.graduateName}`}
                       referrerPolicy="no-referrer"
-                      className="w-[96%] max-h-[525px] sm:max-h-[565px] object-contain object-bottom drop-shadow-[0_12px_24px_rgba(159,18,57,0.26)] group-hover:scale-[1.03] transition-transform duration-700 origin-bottom"
+                      className="w-full h-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(159,18,57,0.26)] group-hover:scale-[1.03] transition-transform duration-700 origin-bottom"
                     />
                   </div>
 
-                  {/* Lớp phủ chuyển sắc ở đáy ảnh để chữ thông tin nổi bật */}
-                  <div className="absolute inset-x-0 bottom-0 h-24 rounded-b-xl bg-gradient-to-t from-stone-950/65 via-stone-950/25 to-transparent pointer-events-none z-[25]" />
+                  <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 rounded-b-lg sm:rounded-b-xl bg-gradient-to-t from-stone-950/70 via-stone-950/25 to-transparent pointer-events-none z-[25]" />
 
-                  {/* Huy hiệu cử nhân & thông tin giữ nguyên ở mép dưới ảnh */}
-                  <div className="absolute bottom-3 left-3 right-3 text-white text-left z-30">
-                    <span className="px-2.5 py-0.5 rounded-full bg-rose-500/90 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                  <div className="absolute bottom-1.5 sm:bottom-2.5 left-2 right-2 text-white text-left z-30">
+                    <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-rose-500/90 text-[8.5px] font-bold uppercase tracking-wider">
                       Tân Cử Nhân 🎓
                     </span>
-                    <p className="text-xl font-bold font-serif-display mt-0.5 leading-snug drop-shadow-xs tracking-wider [word-spacing:0.45rem]">
+                    <p className="text-[clamp(11px,2.8vw,16px)] font-bold font-serif-display leading-tight drop-shadow-xs truncate">
                       {partyInfo.graduateName}
-                    </p>
-                    <p className="text-[11px] text-rose-100">
-                      {partyInfo.schoolName}
                     </p>
                   </div>
                 </div>
 
-                {/* Hoa 6 cánh góc dưới trái của khung Polaroid */}
-                <svg
-                  viewBox="0 0 40 40"
-                  className="absolute bottom-11 left-1 w-9 h-9 z-30 text-pink-200 drop-shadow-xs pointer-events-none"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <g transform="translate(20,20)">
-                    {[0, 60, 120, 180, 240, 300].map((deg) => (
-                      <ellipse key={deg} cx="0" cy="-10" rx="3.2" ry="7.5" transform={`rotate(${deg})`} />
-                    ))}
-                  </g>
-                </svg>
-
-                {/* Phần lề dưới của ảnh Polaroid với chữ viết tay: "Thanh xuân rực rỡ nhất 🌸" */}
-                <div className="pt-3 pb-0.5 px-1.5 flex items-center justify-between text-stone-600">
-                  <span className="font-handwriting text-2xl text-rose-600 font-bold tracking-wide">
-                    Thanh xuân rực rỡ nhất 🌸
+                <div className="pt-1.5 sm:pt-2 px-0.5 flex items-center justify-between gap-1 text-stone-600">
+                  <span className="font-handwriting text-[clamp(13px,3.2vw,18px)] text-rose-600 font-bold truncate">
+                    Thanh xuân rực rỡ 🌸
                   </span>
-                  <span className="text-[11px] font-mono text-stone-400 font-semibold">
-                    #13.12.2026
+                  <span className="hidden sm:inline text-[10px] font-mono text-stone-400 font-semibold shrink-0">
+                    #13.12
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Photobooth & Dress code compact tags under Polaroid on md+ */}
+            <div className="hidden md:grid grid-cols-2 gap-1.5 w-full max-w-[250px] mt-2 text-center">
+              <div className="py-1.5 px-1.5 rounded-lg bg-white/95 border border-rose-200/80 text-[10px] font-semibold text-rose-700 leading-tight">
+                📸 Photobooth
+              </div>
+              <div className="py-1.5 px-1.5 rounded-lg bg-pink-50/90 border border-rose-200/80 text-[10px] font-semibold text-rose-700 leading-tight">
+                👗 Pastel nhẹ
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT TOP ON MOBILE / FULL RIGHT COLUMN ON DESKTOP */}
+          <div className="col-span-7 md:col-span-8 space-y-2 sm:space-y-3 text-left">
+            {/* Time & Venue Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+              <button
+                type="button"
+                onClick={() => onNavigateSection?.('calendar')}
+                className="flex items-start gap-2 sm:gap-2.5 p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-white/85 hover:bg-rose-50/80 border border-rose-200/80 shadow-2xs text-left transition-colors cursor-pointer"
+              >
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0">
+                  <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className="text-[9px] sm:text-[10px] font-bold text-rose-600 uppercase tracking-wider block">
+                    Thời Gian · 13/12/2026
+                  </span>
+                  <p className="text-[11px] sm:text-sm font-extrabold text-stone-900 leading-snug truncate">
+                    {partyInfo.timeStr.replace(/\s*\(Đón khách.*?\)/gi, '').trim()}
+                  </p>
+                  <p className="text-[10px] sm:text-[11px] text-rose-700 font-semibold truncate">
+                    🎓 {partyInfo.ceremonyTimeStr || '15:10 - 16:40: Trao bằng'}
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigateSection?.('venue')}
+                className="flex items-start gap-2 sm:gap-2.5 p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-white/85 hover:bg-rose-50/80 border border-pink-200/80 shadow-2xs text-left transition-colors cursor-pointer"
+              >
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-pink-500 text-white flex items-center justify-center shrink-0">
+                  <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className="text-[9px] sm:text-[10px] font-bold text-pink-600 uppercase tracking-wider block">
+                    Địa Điểm Tổ Chức
+                  </span>
+                  <p className="text-[11px] sm:text-sm font-extrabold text-stone-900 leading-snug line-clamp-1">
+                    {partyInfo.venueName}
+                  </p>
+                  <p className="text-[10px] sm:text-[11px] text-stone-600 font-medium truncate">
+                    📍 {partyInfo.venueAddress}
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            {/* Love Note Quote (desktop & tablet inline; mobile right below or compact) */}
+            <div className="hidden md:block py-1.5 pl-3.5 border-l-4 border-rose-400">
+              <p className="font-handwriting text-2xl lg:text-[1.75rem] font-bold text-rose-700 leading-snug">
+                &ldquo;{partyInfo.quote}&rdquo;
+              </p>
+              <p className="text-[11px] text-stone-500 font-medium">
+                Sự có mặt của bạn chính là món quà ấm áp nhất trong ngày mình nhận bằng ✨
+              </p>
+            </div>
+
+            {/* Compact mobile Dresscode/Quote summary */}
+            <div className="md:hidden p-2 rounded-xl bg-white/80 border border-rose-200/70 text-[10.5px] text-rose-700 font-semibold leading-snug">
+              💌 &ldquo;{partyInfo.quote}&rdquo; · 👗 Dress code: Pastel ✨
+            </div>
+
+            {/* Desktop Countdown & Actions inside right column */}
+            <div className="hidden md:block space-y-2.5">
+              <div className="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 text-white shadow-xs">
+                <div className="flex items-center justify-between mb-1.5 text-[11px] font-semibold">
+                  <span className="flex items-center gap-1.5 uppercase font-bold tracking-wider">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-spin" />
+                    <span>Đếm ngược giờ chung vui</span>
+                  </span>
+                  <span className="text-rose-100 font-mono text-[10px]">
+                    {timeLeft.isPast ? 'Đang diễn ra 🎉' : 'Hẹn gặp bạn 💕'}
                   </span>
                 </div>
 
-                {/* Sticker trái tim 3D dán đè ở mép dưới */}
-                <div className="absolute -bottom-3 -right-3 z-30 w-11 h-11 bg-gradient-to-tr from-pink-500 to-rose-400 rounded-full shadow-lg flex items-center justify-center text-white text-lg animate-bounce border-2 border-white">
-                  💖
+                <div className="grid grid-cols-4 gap-2 text-center">
+                  {[
+                    { val: timeLeft.days, label: 'Ngày' },
+                    { val: timeLeft.hours, label: 'Giờ' },
+                    { val: timeLeft.minutes, label: 'Phút' },
+                    { val: timeLeft.seconds, label: 'Giây' },
+                  ].map((item) => (
+                    <div key={item.label} className="bg-white/20 rounded-xl py-1 px-1 backdrop-blur-xs">
+                      <div className="text-lg sm:text-xl font-black font-mono tabular-nums leading-none">
+                        {String(item.val).padStart(2, '0')}
+                      </div>
+                      <div className="text-[9px] text-rose-100 font-semibold uppercase mt-0.5">
+                        {item.label}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Dòng ghi chú bên dưới tấm ảnh: Ghé photobooth & Dress code CÙNG 1 DÒNG, 2 BOX KHÁC NHAU */}
-              <div className="mt-3.5 w-full grid grid-cols-2 gap-2 text-center">
-                {/* Box 1: Ghé photobooth */}
-                <div className="p-2 sm:py-2.5 sm:px-2.5 rounded-xl bg-white/95 border border-rose-200/90 shadow-2xs flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-semibold text-rose-700">
-                  <span className="text-sm shrink-0">📸</span>
-                  <span className="leading-tight">Ghé photobooth check-in cùng Phương nhé!</span>
-                </div>
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={onScrollToRsvp}
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
+                >
+                  <Heart className="w-4 h-4 fill-current animate-pulse" />
+                  <span>XÁC NHẬN THAM DỰ NGAY</span>
+                </button>
 
-                {/* Box 2: Dress code */}
-                <div className="p-2 sm:py-2.5 sm:px-2.5 rounded-xl bg-gradient-to-r from-pink-50 to-rose-50/90 border border-rose-200/90 shadow-2xs flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-semibold text-rose-700">
-                  <span className="text-sm shrink-0">👗</span>
-                  <span className="leading-tight"><strong>Dress code:</strong> Pastel nhẹ nhàng ✨</span>
+                <div className="grid grid-cols-12 gap-2">
+                  <a
+                    href={partyInfo.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="col-span-5 py-2 px-2.5 rounded-xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 font-bold text-[11px] flex items-center justify-center gap-1.5 shadow-2xs uppercase"
+                  >
+                    <Navigation className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                    <span className="truncate">Chỉ đường Maps 🚗</span>
+                  </a>
+                  <a
+                    href={createGoogleCalendarUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="col-span-4 py-2 px-2.5 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-stone-700 hover:text-rose-700 font-bold text-[11px] flex items-center justify-center gap-1.5 shadow-2xs uppercase"
+                  >
+                    <Calendar className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                    <span className="truncate">Lưu vào Lịch 📅</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    className="col-span-3 py-2 px-2 rounded-xl bg-white hover:bg-rose-50 border border-stone-200 text-stone-700 hover:text-rose-700 font-bold text-[11px] flex items-center justify-center gap-1 shadow-2xs cursor-pointer uppercase"
+                  >
+                    {copiedLink ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="text-emerald-700 truncate">Đã chép</span>
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                        <span className="truncate">Chia sẻ</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* BÊN PHẢI (md:col-span-7): CÁC DÒNG CHỮ IN TRỰC TIẾP TRÊN TRANG */}
-          <div className="md:col-span-7 space-y-4 text-left">
-            
-            {/* 1. DÒNG THỜI GIAN & ĐỊA ĐIỂM (2 BOXES LÊN TRÊN) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              
-              {/* Box 1: Thời gian tổ chức */}
-              <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/80 backdrop-blur-xs border border-rose-200/80 shadow-2xs">
-                <div className="w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Clock className="w-4 h-4" />
-                </div>
-                <div className="min-w-0 flex-1 flex flex-col justify-between h-full">
-                  <div>
-                    <span className="text-[10px] font-bold text-rose-600 uppercase tracking-wider block">
-                      Thời Gian Tổ Chức
-                    </span>
-                    <p className="text-xs sm:text-sm font-extrabold text-stone-900 mt-0.5">
-                      {partyInfo.timeStr.replace(/\s*\(Đón khách.*?\)/gi, '').trim()}
-                    </p>
-                    <p className="text-[11px] sm:text-xs text-stone-600 font-medium mt-1 flex items-center gap-1">
-                      <Calendar className="w-3 h-3 text-rose-500 shrink-0" />
-                      <span>{partyInfo.dateStr}</span>
-                    </p>
+          {/* MOBILE FULL-WIDTH COUNTDOWN + ACTIONS (fits right below the compact 2-col top row!) */}
+          <div className="col-span-12 md:hidden space-y-2 mt-1">
+            <div className="p-2.5 rounded-xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 text-white shadow-xs">
+              <div className="grid grid-cols-4 gap-1.5 text-center">
+                {[
+                  { val: timeLeft.days, label: 'Ngày' },
+                  { val: timeLeft.hours, label: 'Giờ' },
+                  { val: timeLeft.minutes, label: 'Phút' },
+                  { val: timeLeft.seconds, label: 'Giây' },
+                ].map((item) => (
+                  <div key={item.label} className="bg-white/20 rounded-lg py-1 px-1">
+                    <div className="text-base font-black font-mono tabular-nums leading-none">
+                      {String(item.val).padStart(2, '0')}
+                    </div>
+                    <div className="text-[8.5px] text-rose-100 font-semibold uppercase mt-0.5">
+                      {item.label}
+                    </div>
                   </div>
-                  <div className="mt-2 pt-1.5 border-t border-rose-100/90 text-[10.5px] leading-snug text-rose-700 font-semibold">
-                    🎓 Lịch trình dự kiến: <span className="font-bold">{partyInfo.ceremonyTimeStr || '15:10 - 16:40: Trao bằng tốt nghiệp'}</span>
-                  </div>
-                </div>
+                ))}
               </div>
+            </div>
 
-              {/* Box 2: Địa điểm chào đón (link trực tiếp vào cả box địa điểm) */}
+            <div className="grid grid-cols-12 gap-1.5">
+              <button
+                type="button"
+                onClick={onScrollToRsvp}
+                className="col-span-12 py-2.5 px-3 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 cursor-pointer uppercase tracking-wider"
+              >
+                <Heart className="w-3.5 h-3.5 fill-current" />
+                <span>XÁC NHẬN THAM DỰ NGAY</span>
+              </button>
               <a
                 href={partyInfo.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Ấn vào để Google Maps tự chỉ đường"
-                className="group flex items-start gap-3 p-3.5 rounded-2xl bg-white/80 hover:bg-rose-50/90 backdrop-blur-xs border border-pink-200/80 hover:border-rose-300 shadow-2xs transition-all cursor-pointer"
+                className="col-span-5 py-2 px-2 rounded-xl bg-white border border-rose-300 text-rose-700 font-bold text-[10.5px] flex items-center justify-center gap-1 uppercase"
               >
-                <div className="w-9 h-9 rounded-xl bg-pink-500 group-hover:bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-2xs transition-colors">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div className="min-w-0 flex-1 flex flex-col justify-between h-full">
-                  <div>
-                    <span className="text-[10px] font-bold text-pink-600 uppercase tracking-wider block">
-                      Địa Điểm Chào Đón
-                    </span>
-                    <p className="text-xs sm:text-sm font-extrabold text-stone-900 group-hover:text-rose-600 transition-colors mt-0.5 leading-snug">
-                      {partyInfo.venueName}
-                    </p>
-                    <p className="text-[11px] sm:text-xs text-stone-600 font-medium leading-snug mt-1">
-                      {partyInfo.venueAddress}
-                    </p>
-                  </div>
-                  <div className="mt-2 pt-1.5 border-t border-pink-100/90 text-[10.5px] leading-snug text-pink-700 group-hover:text-rose-600 font-semibold flex items-center gap-1 transition-colors">
-                    <span>🚗 Nhấn để xem bản đồ &amp; chỉ đường</span>
-                  </div>
-                </div>
+                <Navigation className="w-3 h-3 shrink-0" />
+                <span className="truncate">Maps 🚗</span>
               </a>
-
-            </div>
-
-            {/* 2. LỜI NHẮN GỬI YÊU THƯƠNG (XUỐNG DƯỚI THỜI GIAN & ĐỊA ĐIỂM) */}
-            <div className="relative py-2 pl-4 border-l-4 border-rose-400 my-1">
-              <div className="flex items-center gap-1.5 text-rose-600 text-xs font-bold uppercase tracking-wider mb-0.5">
-                <span>💌</span>
-                <span>LỜI NHẮN GỬI YÊU THƯƠNG</span>
-              </div>
-              <p className="font-handwriting text-2xl sm:text-3xl lg:text-4xl font-bold text-rose-700 leading-relaxed tracking-wide">
-                &ldquo;{partyInfo.quote}&rdquo;
-              </p>
-              <p className="text-xs text-stone-500 font-medium mt-1">
-                Sự có mặt của bạn chính là món quà ấm áp và ý nghĩa nhất trong ngày mình nhận bằng! ✨
-              </p>
-            </div>
-
-            {/* BỘ ĐẾM NGƯỢC GIỜ CHUNG VUI IN TRỰC TIẾP TRÊN TRANG */}
-            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 text-white shadow-xs">
-              <div className="flex items-center justify-between mb-2 text-xs font-semibold">
-                <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-spin" />
-                  <span className="uppercase font-bold tracking-wider">ĐẾM NGƯỢC GIỜ CHUNG VUI CÙNG MÌNH:</span>
-                </span>
-                <span className="text-rose-100 font-mono text-[10px]">
-                  {timeLeft.isPast ? 'Đang diễn ra 🎉' : 'Rất mong được gặp bạn 💕'}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2 text-center">
-                <div className="bg-white/20 rounded-xl p-1.5 backdrop-blur-xs">
-                  <div className="text-xl sm:text-2xl font-black font-mono tabular-nums leading-none">
-                    {String(timeLeft.days).padStart(2, '0')}
-                  </div>
-                  <div className="text-[9px] text-rose-100 font-semibold uppercase mt-1">
-                    Ngày
-                  </div>
-                </div>
-
-                <div className="bg-white/20 rounded-xl p-1.5 backdrop-blur-xs">
-                  <div className="text-xl sm:text-2xl font-black font-mono tabular-nums leading-none">
-                    {String(timeLeft.hours).padStart(2, '0')}
-                  </div>
-                  <div className="text-[9px] text-rose-100 font-semibold uppercase mt-1">
-                    Giờ
-                  </div>
-                </div>
-
-                <div className="bg-white/20 rounded-xl p-1.5 backdrop-blur-xs">
-                  <div className="text-xl sm:text-2xl font-black font-mono tabular-nums leading-none">
-                    {String(timeLeft.minutes).padStart(2, '0')}
-                  </div>
-                  <div className="text-[9px] text-rose-100 font-semibold uppercase mt-1">
-                    Phút
-                  </div>
-                </div>
-
-                <div className="bg-white/20 rounded-xl p-1.5 backdrop-blur-xs">
-                  <div className="text-xl sm:text-2xl font-black font-mono tabular-nums leading-none">
-                    {String(timeLeft.seconds).padStart(2, '0')}
-                  </div>
-                  <div className="text-[9px] text-rose-100 font-semibold uppercase mt-1">
-                    Giây
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* HÀNG NÚT HÀNH ĐỘNG IN TRÊN TRANG */}
-            <div className="space-y-2.5 pt-1">
-              <button
-                onClick={onScrollToRsvp}
-                className="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer uppercase tracking-wider"
+              <a
+                href={createGoogleCalendarUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="col-span-4 py-2 px-2 rounded-xl bg-white border border-rose-200 text-stone-700 font-bold text-[10.5px] flex items-center justify-center gap-1 uppercase"
               >
-                <Heart className="w-4 h-4 fill-current animate-pulse" />
-                <span>XÁC NHẬN THAM DỰ NGAY</span>
+                <Calendar className="w-3 h-3 text-rose-500 shrink-0" />
+                <span className="truncate">Lưu lịch 📅</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="col-span-3 py-2 px-2 rounded-xl bg-white border border-stone-200 text-stone-700 font-bold text-[10.5px] flex items-center justify-center gap-1 uppercase cursor-pointer"
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                    <span className="text-emerald-700 truncate">Chép</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-3 h-3 shrink-0" />
+                    <span className="truncate">Chia sẻ</span>
+                  </>
+                )}
               </button>
-
-              {/* Cùng 1 hàng: Chỉ đường Maps, Lưu vào Lịch, Chia sẻ */}
-              <div className="grid grid-cols-12 gap-2">
-                <a
-                  href={partyInfo.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="col-span-5 py-2.5 px-3 rounded-xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5 shadow-2xs hover:scale-102 uppercase tracking-wide"
-                >
-                  <Navigation className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-                  <span className="truncate">CHỈ ĐƯỜNG MAPS 🚗</span>
-                </a>
-
-                <a
-                  href={createGoogleCalendarUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="col-span-4 py-2.5 px-3 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-stone-700 hover:text-rose-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5 shadow-2xs hover:scale-102 uppercase tracking-wide"
-                  title="Lưu vào Google Calendar"
-                >
-                  <Calendar className="w-3.5 h-3.5 text-rose-500 shrink-0" />
-                  <span className="truncate">LƯU VÀO LỊCH 📅</span>
-                </a>
-
-                <button
-                  onClick={handleShare}
-                  title="Chia sẻ thiệp mời"
-                  className="col-span-3 py-2.5 px-2 rounded-xl bg-white hover:bg-rose-50 border border-stone-200 text-stone-700 hover:text-rose-700 font-bold text-xs shadow-2xs transition-all flex items-center justify-center gap-1 cursor-pointer hover:scale-102 uppercase tracking-wide"
-                >
-                  {copiedLink ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span className="text-emerald-700 font-bold truncate">ĐÃ CHÉP</span>
-                    </>
-                  ) : (
-                    <>
-                      <Share2 className="w-3.5 h-3.5 text-stone-500 shrink-0" />
-                      <span className="truncate">CHIA SẺ</span>
-                    </>
-                  )}
-                </button>
-              </div>
             </div>
-
-            {copiedLink && (
-              <p className="text-xs text-emerald-600 font-bold flex items-center gap-1 animate-fadeIn">
-                <Check className="w-3.5 h-3.5" />
-                <span>Đã sao chép liên kết thiệp mời! Hãy gửi cho bạn bè nhé ✨</span>
-              </p>
-            )}
           </div>
         </div>
       </div>
