@@ -37,7 +37,6 @@ export interface PartyInfo {
   contactPhone: string;
   dressCode: string;
   avatarUrl?: string;
-  avatarCutoutUrl?: string;
 }
 
 export type GiftBoxVisibilityMode = 'hidden' | 'visible' | 'scheduled';

@@ -122,8 +122,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* 2. COMPACT SINGLE-SCREEN LAYOUT */}
         <div className="grid grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center">
-          {/* LEFT: 2-Layer Polaroid Cutout Avatar (5 cols on mobile, 4 cols on md+) */}
-          <div className="col-span-5 md:col-span-4 flex flex-col items-center pt-[clamp(2.25rem,8vw,4rem)] md:pt-[clamp(2.75rem,5.5vw,4rem)]">
+          {/* LEFT: Single Baked Pop-Out Polaroid Avatar (5 cols on mobile, 4 cols on md+) */}
+          <div className="col-span-5 md:col-span-4 flex flex-col items-center pt-[clamp(1.75rem,5.5vw,2.75rem)]">
             <div className="relative w-full max-w-[160px] sm:max-w-[220px] md:max-w-[250px] group">
               <div className="hidden sm:flex absolute -top-2.5 -left-3 z-10 w-18 h-5 washi-tape-pink rounded-xs -rotate-12 items-center justify-center">
                 <span className="text-[8.5px] font-black text-rose-800 tracking-widest uppercase">
@@ -137,31 +137,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               <div className="p-2 sm:p-3 bg-white rounded-xl sm:rounded-2xl pasted-photo-shadow transform -rotate-2 group-hover:rotate-0 transition-transform duration-500 border border-stone-100 relative overflow-visible">
-                <div className="relative aspect-3/4 overflow-visible">
-                  <div className="absolute inset-0 rounded-lg sm:rounded-xl overflow-hidden bg-gradient-to-b from-rose-200 via-pink-100 to-rose-50 shadow-inner">
-                    <img
-                      src={partyInfo.avatarUrl || '/images/avatar.jpg'}
-                      alt=""
-                      aria-hidden="true"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-rose-400/10 via-transparent to-white/15 pointer-events-none" />
-                  </div>
+                <div className="relative overflow-visible">
+                  <img
+                    src={partyInfo.avatarUrl || '/images/hero-avatar-popout.png'}
+                    alt={`Ảnh tốt nghiệp của ${partyInfo.graduateName}`}
+                    className="w-full h-auto block -mt-[28.9%] rounded-b-lg sm:rounded-b-xl drop-shadow-[0_10px_18px_rgba(159,18,57,0.22)] group-hover:scale-[1.03] transition-transform duration-700 origin-bottom select-none"
+                  />
 
-                  {/* Proportional Layer-2 Cutout */}
-                  <div className="absolute inset-x-[-14%] -top-[42%] bottom-0 overflow-hidden rounded-b-lg sm:rounded-b-xl z-20 pointer-events-none flex items-end justify-center">
-                    <img
-                      src={partyInfo.avatarCutoutUrl || '/images/avatar-cutout.png'}
-                      alt={`Ảnh tốt nghiệp của ${partyInfo.graduateName}`}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(159,18,57,0.26)] group-hover:scale-[1.03] transition-transform duration-700 origin-bottom"
-                    />
-                  </div>
+                  <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 rounded-b-lg sm:rounded-b-xl bg-gradient-to-t from-stone-950/70 via-stone-950/25 to-transparent pointer-events-none z-10" />
 
-                  <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 rounded-b-lg sm:rounded-b-xl bg-gradient-to-t from-stone-950/70 via-stone-950/25 to-transparent pointer-events-none z-[25]" />
-
-                  <div className="absolute bottom-1.5 sm:bottom-2.5 left-2 right-2 text-white text-left z-30">
+                  <div className="absolute bottom-1.5 sm:bottom-2.5 left-2 right-2 text-white text-left z-20">
                     <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-rose-500/90 text-[8.5px] font-bold uppercase tracking-wider">
                       Tân Cử Nhân 🎓
                     </span>

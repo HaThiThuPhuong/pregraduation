@@ -10,10 +10,14 @@ import { CalendarSection } from './components/CalendarSection';
 import { HeartfeltNoteSection } from './components/HeartfeltNoteSection';
 import { Footer } from './components/Footer';
 import { HostDriveSyncModal } from './components/HostDriveSyncModal';
-import { DEFAULT_PARTY_INFO, FILM_PHOTOS, INITIAL_RSVP_LIST } from './data/defaultData';
-import { PartyInfo, RsvpRecord, FilmPhoto, GiftBoxSettings, SectionId } from './types';
+import {
+  DEFAULT_PARTY_INFO,
+  FILM_PHOTOS,
+  ILY_PHOTOS,
+  OPENING_PHOTOS,
+} from './data/defaultData';
+import { PartyInfo, RsvpRecord, GiftBoxSettings, SectionId } from './types';
 import { Sparkles } from 'lucide-react';
-import { fetchDrivePhotos } from './utils/driveSync';
 import { soundManager } from './utils/audio';
 import { fireGiftPopConfetti } from './utils/confetti';
 
@@ -37,46 +41,10 @@ function mergeWishesLists(primary: RsvpRecord[], secondary: RsvpRecord[]): RsvpR
 }
 
 export default function App() {
-  const [partyInfo, setPartyInfo] = useState<PartyInfo>(() => {
-    try {
-      const savedAvatar = localStorage.getItem('graduation_avatar_url_v1');
-      const savedCutout = localStorage.getItem('graduation_avatar_cutout_url_v1');
-      return {
-        ...DEFAULT_PARTY_INFO,
-        ...(savedAvatar ? { avatarUrl: savedAvatar } : {}),
-        ...(savedCutout !== null ? { avatarCutoutUrl: savedCutout } : {}),
-      };
-    } catch {
-      return DEFAULT_PARTY_INFO;
-    }
-  });
-
-  const [filmPhotos, setFilmPhotos] = useState<FilmPhoto[]>(() => {
-    try {
-      const saved = localStorage.getItem('graduation_film_photos_v4');
-      return saved ? JSON.parse(saved) : FILM_PHOTOS;
-    } catch {
-      return FILM_PHOTOS;
-    }
-  });
-
-  const [openingPhotos, setOpeningPhotos] = useState<[string, string]>(() => {
-    try {
-      const saved = localStorage.getItem('graduation_opening_photos_v1');
-      return saved ? JSON.parse(saved) : ['/images/photo-1.jpg', '/images/photo-2.jpg'];
-    } catch {
-      return ['/images/photo-1.jpg', '/images/photo-2.jpg'];
-    }
-  });
-
-  const [ilyPhotos, setIlyPhotos] = useState<[string, string]>(() => {
-    try {
-      const saved = localStorage.getItem('graduation_ily_photos_v1');
-      return saved ? JSON.parse(saved) : ['/images/photo-1.jpg', '/images/photo-2.jpg'];
-    } catch {
-      return ['/images/photo-1.jpg', '/images/photo-2.jpg'];
-    }
-  });
+  const partyInfo: PartyInfo = DEFAULT_PARTY_INFO;
+  const filmPhotos = FILM_PHOTOS;
+  const openingPhotos = OPENING_PHOTOS;
+  const ilyPhotos = ILY_PHOTOS;
 
   const [wishes, setWishes] = useState<RsvpRecord[]>(() => {
     try {
@@ -128,44 +96,6 @@ export default function App() {
   });
   const [nowTs, setNowTs] = useState<number>(() => Date.now());
 
-  // Sync avatarUrl & avatarCutoutUrl changes to localStorage
-  useEffect(() => {
-    try {
-      if (partyInfo.avatarUrl) {
-        localStorage.setItem('graduation_avatar_url_v1', partyInfo.avatarUrl);
-      }
-      if (partyInfo.avatarCutoutUrl !== undefined) {
-        localStorage.setItem('graduation_avatar_cutout_url_v1', partyInfo.avatarCutoutUrl);
-      }
-    } catch {
-      // Ignore
-    }
-  }, [partyInfo.avatarUrl, partyInfo.avatarCutoutUrl]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('graduation_film_photos_v4', JSON.stringify(filmPhotos));
-    } catch {
-      // Ignore
-    }
-  }, [filmPhotos]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('graduation_opening_photos_v1', JSON.stringify(openingPhotos));
-    } catch {
-      // Ignore
-    }
-  }, [openingPhotos]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('graduation_ily_photos_v1', JSON.stringify(ilyPhotos));
-    } catch {
-      // Ignore
-    }
-  }, [ilyPhotos]);
-
   useEffect(() => {
     try {
       localStorage.setItem('graduation_rsvp_wishes', JSON.stringify(wishes));
@@ -173,79 +103,6 @@ export default function App() {
       // Ignore
     }
   }, [wishes]);
-
-  // Real-time auto-synchronization with Google Drive folder:
-  // Whenever the user uploads or replaces photos in Google Drive, the web interface reflects them!
-  useEffect(() => {
-    let isMounted = true;
-
-    const syncPhotos = async () => {
-      try {
-        const driveResult = await fetchDrivePhotos(FILM_PHOTOS);
-        if (!isMounted) return;
-
-        if (driveResult.avatarUrl || driveResult.avatarCutoutUrl !== undefined) {
-          setPartyInfo((prev) => {
-            const nextAvatar = driveResult.avatarUrl ?? prev.avatarUrl;
-            const nextCutout =
-              driveResult.avatarCutoutUrl !== undefined
-                ? driveResult.avatarCutoutUrl
-                : prev.avatarCutoutUrl;
-
-            if (prev.avatarUrl !== nextAvatar || prev.avatarCutoutUrl !== nextCutout) {
-              return { ...prev, avatarUrl: nextAvatar, avatarCutoutUrl: nextCutout };
-            }
-            return prev;
-          });
-        }
-
-        if (driveResult.openingPhotos) {
-          const nextOpening = driveResult.openingPhotos;
-          setOpeningPhotos((prev) =>
-            prev[0] !== nextOpening[0] || prev[1] !== nextOpening[1] ? nextOpening : prev
-          );
-        }
-
-        if (driveResult.ilyPhotos) {
-          const nextIly = driveResult.ilyPhotos;
-          setIlyPhotos((prev) =>
-            prev[0] !== nextIly[0] || prev[1] !== nextIly[1] ? nextIly : prev
-          );
-        }
-
-        if (driveResult.filmPhotos && driveResult.filmPhotos.length > 0) {
-          const nextFilm = driveResult.filmPhotos;
-          setFilmPhotos((prev) => {
-            const hasChanged =
-              prev.length !== nextFilm.length ||
-              nextFilm.some(
-                (p, i) =>
-                  prev[i]?.imageUrl !== p.imageUrl ||
-                  prev[i]?.frameNumber !== p.frameNumber ||
-                  prev[i]?.caption !== p.caption
-              );
-            return hasChanged ? nextFilm : prev;
-          });
-        }
-
-        if (driveResult.audioUrl !== undefined) {
-          soundManager.setAudioTrackUrl(driveResult.audioUrl);
-        }
-      } catch (err) {
-        console.warn('Auto sync drive photos error:', err);
-      }
-    };
-
-    // Initial sync on mount
-    syncPhotos();
-
-    // Auto poll periodically (every 25 seconds) to catch new uploads on Google Drive
-    const interval = setInterval(syncPhotos, 25000);
-    return () => {
-      isMounted = false;
-      clearInterval(interval);
-    };
-  }, []);
 
   // Pre-warm official YouTube music player on mount so click-to-play works synchronously
   useEffect(() => {

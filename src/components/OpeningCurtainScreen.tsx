@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Calendar, Clock, Heart, MapPin, Music } from 'lucide-react';
+import { Calendar, Clock, MapPin, Music } from 'lucide-react';
 import { PartyInfo } from '../types';
+import { OPENING_CARD_IMAGE, OPENING_PHOTOS } from '../data/defaultData';
 import { soundManager, BGM_TRACK_TITLE } from '../utils/audio';
 import { fireCelebrationConfetti } from '../utils/confetti';
 
@@ -90,9 +91,8 @@ export const OpeningCurtainScreen: React.FC<OpeningCurtainScreenProps> = ({
     };
   }, []);
 
-  const avatarCutoutSrc = partyInfo.avatarCutoutUrl || '/images/avatar-cutout.png';
-  const leftPolaroid = openingPhotos?.[0] || '/images/photo-1.jpg';
-  const rightPolaroid = openingPhotos?.[1] || '/images/photo-2.jpg';
+  const leftPolaroid = openingPhotos?.[0] || OPENING_PHOTOS[0];
+  const rightPolaroid = openingPhotos?.[1] || OPENING_PHOTOS[1];
 
   const clearAllTimers = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -372,60 +372,20 @@ export const OpeningCurtainScreen: React.FC<OpeningCurtainScreenProps> = ({
             />
           </svg>
 
-          {/* RISING INNER CARD (co giãn mượt theo chiều rộng & chiều cao khung hình) */}
+          {/* RISING INNER CARD (pre-baked static card with stickers & portrait) */}
           <div
-            className={`relative w-[86%] rounded-2xl border-[3px] border-[#f6c46f] shadow-md pt-[clamp(0.75rem,2dvh,1.25rem)] pb-[clamp(1.25rem,3.5dvh,2.5rem)] px-2 overflow-visible z-20 transition-all duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`relative w-[86%] rounded-2xl border-[3px] border-[#f6c46f] shadow-md overflow-hidden z-20 transition-all duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               cardEmerged
                 ? 'translate-y-0 opacity-100 scale-100'
                 : 'translate-y-36 sm:translate-y-44 opacity-0 scale-90'
             }`}
-            style={{
-              backgroundImage:
-                'repeating-linear-gradient(90deg, #feeec6 0px, #feeec6 14px, #fff6dd 14px, #fff6dd 28px)',
-            }}
           >
-            {/* Playfully tilted & scattered Y2K stickers across left & right */}
-            <span
-              className="absolute top-2.5 left-2 sm:left-3 z-30 -rotate-[14deg] px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-lg border-2 border-white/95 bg-[#f7c873]/90 text-white text-[11px] sm:text-sm font-black tracking-wider shadow-sm pointer-events-none"
-            >
-              MEITU
-            </span>
-
-            <span
-              className="absolute top-4 right-2.5 sm:right-4 z-30 rotate-[15deg] px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-lg border-2 border-white/95 bg-[#f7c873]/90 text-white text-[11px] sm:text-sm font-black tracking-wider shadow-sm pointer-events-none"
-            >
-              OK
-            </span>
-
-            {/* Enlarged LIKE ♥ Speech Bubble tilted playfully on the left edge */}
-            <div className="absolute top-[22%] -left-2.5 sm:-left-4 z-35 -rotate-[7deg] bg-[#f07d86] border-2 border-stone-900 rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2 shadow-md flex items-center gap-1.5 text-white pointer-events-none">
-              <span className="text-[clamp(0.95rem,3.6vw,1.35rem)] font-black tracking-wide leading-none">
-                LIKE
-              </span>
-              <Heart className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2] stroke-stone-900 fill-[#fb7185]" />
-              <div className="absolute -bottom-2 right-3.5 w-3 h-3 bg-[#f07d86] border-r-2 border-b-2 border-stone-900 rotate-45" />
-            </div>
-
-            {/* Right-side decorative outlined heart + pixel sparkles */}
-            <div
-              className="absolute top-[22%] right-2.5 sm:right-3 z-20 rotate-[10deg] flex flex-col items-end gap-1.5 pointer-events-none"
-              aria-hidden="true"
-            >
-              <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-white stroke-[2] fill-rose-300/50" />
-              <div className="text-rose-500 font-mono text-xs sm:text-sm font-black leading-none">+</div>
-              <div className="text-pink-500 font-mono text-[11px] sm:text-xs font-black leading-none mr-1">×</div>
-            </div>
-
-            {/* AI Background-Removed Cutout Portrait scaling smoothly with viewport height & card width */}
-            <div className="relative z-20 mx-auto w-[104%] -ml-[2%] mt-1 -mb-[clamp(2.2rem,5.5dvh,3.75rem)] flex justify-center pointer-events-none">
-              <img
-                src={avatarCutoutSrc}
-                alt={partyInfo.graduateName}
-                referrerPolicy="no-referrer"
-                onLoad={updateFitScale}
-                className="w-auto max-w-[94%] max-h-[clamp(185px,36dvh,420px)] h-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(159,18,57,0.26)] select-none"
-              />
-            </div>
+            <img
+              src={OPENING_CARD_IMAGE}
+              alt={partyInfo.graduateName}
+              onLoad={updateFitScale}
+              className="w-full max-h-[clamp(220px,42dvh,450px)] h-auto object-cover object-top block select-none"
+            />
           </div>
 
           {/* PINK-ROSE ENVELOPE WITH 3D HINGED TOP FLAP */}

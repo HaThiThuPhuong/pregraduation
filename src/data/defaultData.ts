@@ -1,5 +1,17 @@
 import { PartyInfo, FilmPhoto, RsvpRecord } from '../types';
 
+export const OPENING_CARD_IMAGE = '/images/opening-card.png';
+
+export const OPENING_PHOTOS: [string, string] = [
+  '/images/photo-1.jpg',
+  '/images/photo-2.jpg',
+];
+
+export const ILY_PHOTOS: [string, string] = [
+  '/images/ily-1.jpg',
+  '/images/ily-2.jpg',
+];
+
 export const DEFAULT_PARTY_INFO: PartyInfo = {
   graduateName: 'Hà Thị Thu Phương',
   nickname: 'Thu Phương',
@@ -18,54 +30,59 @@ export const DEFAULT_PARTY_INFO: PartyInfo = {
   mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Trung+t%C3%A2m+H%E1%BB%99i+ngh%E1%BB%8B+Qu%E1%BB%91c+gia,+%C4%90%C6%B0%E1%BB%9Dng+Ph%E1%BA%A1m+H%C3%B9ng,+H%C3%A0+N%E1%BB%99i',
   contactPhone: '0325 706 636',
   dressCode: 'Pastel hồng, trắng kem, be nhạt hoặc trang phục bạn yêu thích nhất ✨',
-  avatarUrl: '/images/avatar.jpg',
-  avatarCutoutUrl: '/images/avatar-cutout.png',
+  avatarUrl: '/images/hero-avatar-popout.png',
 };
 
 export const FILM_PHOTOS: FilmPhoto[] = [
   {
     id: '1',
-    imageUrl: '/images/photo-1.jpg',
-    caption: 'Nụ cười ngày trưởng thành cùng đóa hoa yêu thương 🌸',
+    imageUrl: '/images/film-1.jpg',
+    caption: 'Khoảnh khắc rực rỡ trước cổng Trường Đại học CMC 🎓🔥',
     frameNumber: 'EXP 01',
     tag: 'PORTRAIT',
   },
   {
     id: '2',
-    imageUrl: '/images/photo-2.jpg',
-    caption: 'Tung mũ tốt nghiệp bay cao cùng những ước mơ tuổi 21 🎓',
+    imageUrl: '/images/film-2.jpg',
+    caption: 'Nụ cười ngày trưởng thành cùng sắc xanh CMC University 🌸',
     frameNumber: 'EXP 02',
     tag: 'MOMENT',
   },
   {
     id: '3',
-    imageUrl: '/images/photo-3.jpg',
-    caption: 'Tấm bằng cử nhân và những bông hoa rực rỡ nhất 💐',
+    imageUrl: '/images/film-3.jpg',
+    caption: 'Bùng nổ hết mình cho chặng đường thanh xuân tuổi 21 ✨',
     frameNumber: 'EXP 03',
     tag: 'MEMORIES',
   },
   {
     id: '4',
-    imageUrl: '/images/photo-4.jpg',
-    caption: 'Từng góc giảng đường xanh mát gắn liền thanh xuân ✨',
+    imageUrl: '/images/film-4.jpg',
+    caption: 'Ánh nắng sân trường và những kỷ niệm chẳng thể nào quên 💖',
     frameNumber: 'EXP 04',
     tag: 'CAMPUS',
   },
   {
     id: '5',
-    imageUrl: '/images/photo-5.jpg',
-    caption: 'Bàn tiệc ngọt ngào sẵn sàng đón bạn đến chung vui 🍰',
+    imageUrl: '/images/film-5.jpg',
+    caption: 'Khoảnh khắc tốt nghiệp thật chất cùng đồng đội thân thương 🎉',
     frameNumber: 'EXP 05',
     tag: 'PARTY',
   },
   {
     id: '6',
-    imageUrl: '/images/photo-6.jpg',
-    caption: 'Lưu giữ trọn vẹn những nụ cười và kỷ niệm rực rỡ nhất 💖',
+    imageUrl: '/images/film-6.jpg',
+    caption: 'Lưu giữ trọn vẹn thanh xuân rực rỡ tuổi 21 💐',
     frameNumber: 'EXP 06',
     tag: 'MEMORIES',
+  },
+  {
+    id: '7',
+    imageUrl: '/images/film-7.jpg',
+    caption: 'Sẵn sàng bước sang chương mới rực rỡ phía trước 🌟',
+    frameNumber: 'EXP 07',
+    tag: 'FOREVER',
   },
 ];
 
 export const INITIAL_RSVP_LIST: RsvpRecord[] = [];
-

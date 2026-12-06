@@ -9,14 +9,6 @@ interface HeaderNavProps {
   onSelectSection: (section: SectionId) => void;
 }
 
-const DESKTOP_TABS: { id: SectionId; label: string }[] = [
-  { id: 'hero', label: 'THƯ MỜI' },
-  { id: 'film', label: 'DẢI PHIM KỶ NIỆM' },
-  { id: 'calendar', label: 'QUYỂN LỊCH 13/12' },
-  { id: 'venue', label: 'ĐỊA ĐIỂM' },
-  { id: 'note', label: 'LỜI BÀY TỎ' },
-];
-
 export const HeaderNav: React.FC<HeaderNavProps> = ({
   activeSection,
   onSelectSection,
@@ -61,28 +53,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
           </button>
         </div>
 
-        {/* Zone 2: Clean single-line text links (visible on tablet md+ and desktop) */}
-        <nav className="hidden md:flex items-center gap-2.5 lg:gap-5 text-[10.5px] lg:text-xs font-bold tracking-wide uppercase text-stone-600">
-          {DESKTOP_TABS.map((tab) => {
-            const isActive = activeSection === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSelectSection(tab.id)}
-                className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 ${
-                  isActive
-                    ? 'text-rose-600 border-rose-500 font-extrabold'
-                    : 'border-transparent hover:text-rose-600'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Zone 3: 1 Primary Action + Music helper */}
+        {/* Zone 2: 1 Primary Action + Music helper */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {/* Ambient BGM toggle */}
           <button
@@ -102,14 +73,14 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
             {isPlayingMusic ? (
               <>
                 <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-rose-600 animate-bounce shrink-0" />
-                <span className="hidden xl:inline text-xs font-medium max-w-[200px] truncate">
+                <span className="hidden sm:inline text-xs font-medium max-w-[160px] md:max-w-[230px] truncate">
                   {BGM_TRACK_TITLE}
                 </span>
               </>
             ) : (
               <>
                 <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-400 shrink-0" />
-                <span className="hidden xl:inline text-xs whitespace-nowrap">Nhạc: Tắt</span>
+                <span className="hidden sm:inline text-xs whitespace-nowrap">Nhạc: Tắt</span>
               </>
             )}
           </button>
@@ -125,8 +96,8 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
             }`}
           >
             <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
-            <span className="hidden min-[420px]:inline md:hidden lg:inline">XÁC NHẬN THAM DỰ</span>
-            <span className="min-[420px]:hidden md:inline lg:hidden">XÁC NHẬN</span>
+            <span className="hidden min-[420px]:inline">XÁC NHẬN THAM DỰ</span>
+            <span className="min-[420px]:hidden">XÁC NHẬN</span>
           </button>
         </div>
       </div>
