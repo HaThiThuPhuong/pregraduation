@@ -129,7 +129,7 @@ export const OpeningCurtainScreen: React.FC<OpeningCurtainScreenProps> = ({
 
       {/* Framed Vertical-Striped Poster Card (Pink Theme) */}
       <div
-        className="relative my-auto shrink-0 w-full max-w-[440px] sm:max-w-[470px] rounded-2xl overflow-hidden shadow-[0_24px_60px_-12px_rgba(159,18,57,0.35)] border-[6px] sm:border-[8px] border-rose-400 flex flex-col"
+        className="relative my-auto shrink-0 w-[94vw] max-w-[680px] rounded-2xl overflow-hidden shadow-[0_24px_60px_-12px_rgba(159,18,57,0.35)] border-[6px] sm:border-[8px] border-rose-400 flex flex-col"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, #ffd6e4 0px, #ffd6e4 24px, #ffe6f0 24px, #ffe6f0 48px)',
@@ -292,7 +292,7 @@ export const OpeningCurtainScreen: React.FC<OpeningCurtainScreenProps> = ({
 
           {/* RISING INNER CARD (slides slowly UP out of the envelope as flap lifts!) */}
           <div
-            className={`relative w-[86%] rounded-2xl border-[3px] border-[#f6c46f] shadow-md pt-5 pb-8 sm:pb-10 px-2 overflow-visible z-20 transition-all duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`relative w-[90%] rounded-2xl border-[3px] border-[#f6c46f] shadow-md pt-5 pb-8 sm:pb-10 px-2 overflow-visible z-20 transition-all duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               cardEmerged
                 ? 'translate-y-0 opacity-100 scale-100'
                 : 'translate-y-44 sm:translate-y-48 opacity-0 scale-90'
@@ -340,7 +340,7 @@ export const OpeningCurtainScreen: React.FC<OpeningCurtainScreenProps> = ({
                 src={avatarCutoutSrc}
                 alt={partyInfo.graduateName}
                 referrerPolicy="no-referrer"
-                className="w-full max-w-[360px] sm:max-w-[405px] max-h-[465px] sm:max-h-[520px] h-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(159,18,57,0.26)] select-none"
+                className="w-full max-w-[520px] max-h-[620px] h-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(159,18,57,0.26)] select-none"
               />
             </div>
           </div>
