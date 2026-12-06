@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FilmPhoto } from '../types';
-import { Play, Pause, ZoomIn, X, Heart, Sparkles } from 'lucide-react';
+import { Play, Pause, ZoomIn, X, Heart } from 'lucide-react';
 
 interface FilmStripSectionProps {
   photos: FilmPhoto[];
@@ -17,26 +17,23 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
       : [...photos, ...photos, ...photos, ...photos];
 
   // Sine wave transforms to create a natural, flowing silk ribbon wave (Dải lụa uốn lượn)
-  // Period = 5 (exactly matching photos.length), creates graceful S-curves with alternating tilts
   const getRibbonWaveTransform = (index: number) => {
     const total = photos.length || 5;
     const cycle = index % total;
     const progress = (cycle / total) * Math.PI * 2;
-    // Calculate smooth sine wave translation (-30px to +30px) and rotation (-6deg to +6deg)
-    const yOffset = Math.round(Math.sin(progress + Math.PI / 2) * -32);
-    const rotation = (Math.sin(progress + Math.PI / 2) * -6).toFixed(1);
+    const yOffset = Math.round(Math.sin(progress + Math.PI / 2) * -20);
 
-    if (yOffset <= -20) return `translate-y-[-16px] sm:translate-y-[-30px] -rotate-5`;
-    if (yOffset <= -8) return `translate-y-[-8px] sm:translate-y-[-12px] -rotate-2`;
-    if (yOffset <= 12) return `translate-y-[8px] sm:translate-y-[12px] rotate-2`;
-    if (yOffset > 12) return `translate-y-[18px] sm:translate-y-[32px] rotate-5`;
+    if (yOffset <= -12) return `translate-y-[-8px] sm:translate-y-[-15px] -rotate-4`;
+    if (yOffset <= -5) return `translate-y-[-4px] sm:translate-y-[-6px] -rotate-2`;
+    if (yOffset <= 8) return `translate-y-[4px] sm:translate-y-[6px] rotate-2`;
+    if (yOffset > 8) return `translate-y-[10px] sm:translate-y-[15px] rotate-4`;
     return `translate-y-0 rotate-0`;
   };
 
   return (
     <section
       id="film-strip"
-      className="py-6 sm:py-8 lg:py-10 scroll-mt-16 relative overflow-hidden bg-gradient-to-b from-white via-rose-50/60 to-white"
+      className="py-5 sm:py-6 lg:py-8 scroll-mt-16 relative overflow-hidden bg-gradient-to-b from-white via-rose-50/60 to-white"
     >
       {/* Background ambient pastel glow */}
       <div className="absolute inset-0 pointer-events-none">
@@ -45,7 +42,7 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
       </div>
 
       {/* Section Header */}
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 mb-3 sm:mb-5 text-center relative z-10">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 mb-2 sm:mb-3 text-center relative z-10">
         <h2 className="text-[clamp(1.75rem,4.5vw,3rem)] font-normal font-wavy text-rose-700 tracking-wide leading-[1.35] pt-0.5">
           Dải Phim Kỷ Niệm
         </h2>
@@ -73,10 +70,10 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
       </div>
 
       {/* DẢI LỤA PHIM CONG CONG (WAVY SILK RIBBON TRACK) */}
-      <div className="w-full relative py-7 sm:py-9 select-none overflow-hidden">
+      <div className="w-full relative select-none overflow-hidden">
         
         {/* Đường lụa sóng uốn lượn phía TRÊN (Top Silk Ribbon Wave SVG) */}
-        <div className="w-full h-10 overflow-hidden absolute top-0 left-0 right-0 pointer-events-none opacity-85 z-10">
+        <div className="w-full h-7 overflow-hidden absolute top-0 left-0 right-0 pointer-events-none opacity-85 z-0">
           <svg className="w-full h-full" viewBox="0 0 1200 48" preserveAspectRatio="none">
             <path
               d="M0,24 C160,46 320,2 480,24 C640,46 800,2 960,24 C1100,44 1200,16 1200,16 L1200,0 L0,0 Z"
@@ -93,10 +90,10 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
           </svg>
         </div>
 
-        {/* Khung dải phim chạy Marquee uốn lượn */}
-        <div className="py-6 overflow-hidden flex">
+        {/* Khung dải phim chạy Marquee uốn lượn - luôn nằm trên mép sóng & đủ khoảng thoáng cho nơ */}
+        <div className="relative z-10 pt-11 pb-9 sm:pt-14 sm:pb-12 overflow-hidden flex">
           <div
-            className="flex items-center animate-film-strip px-4"
+            className="flex items-center animate-film-strip px-3"
             style={{
               animationPlayState: isPaused ? 'paused' : 'running',
             }}
@@ -107,70 +104,54 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
 
               return (
                 <React.Fragment key={`${photo.id}-${index}`}>
-                  {/* KHUNG PHIM CONG MỀM NHƯ DẢI LỤA - HOÀN TOÀN BO CONG, KHÔNG VUÔNG GÓC */}
+                  {/* KHUNG PHIM CONG MỀM NHƯ DẢI LỤA */}
                   <div
                     onClick={() => setSelectedPhoto(photo)}
-                    className={`group relative cursor-pointer shrink-0 transition-all duration-500 hover:scale-108 hover:z-30 ${waveClass}`}
+                    className={`group relative cursor-pointer shrink-0 transition-all duration-500 hover:scale-105 hover:z-30 ${waveClass}`}
                   >
-                    {/* Nơ lụa satin 3D xinh xắn ở đỉnh khung phim với dải ruy băng lượn sóng */}
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center pointer-events-none">
+                    {/* Nơ lụa satin 3D xinh xắn ở đỉnh khung phim */}
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center pointer-events-none">
                       <div className="relative flex items-center justify-center">
-                        {/* Cánh nơ trái */}
                         <div className="w-6 h-3 rounded-full bg-gradient-to-l from-rose-500 to-rose-400 shadow-sm -rotate-20 -mr-1.5" />
-                        {/* Nút nơ ở giữa */}
                         <div className="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-rose-600 via-rose-500 to-pink-400 shadow-md z-10 flex items-center justify-center">
                           <div className="w-1 h-1 rounded-full bg-white/80" />
                         </div>
-                        {/* Cánh nơ phải */}
                         <div className="w-6 h-3 rounded-full bg-gradient-to-r from-rose-500 to-rose-400 shadow-sm rotate-20 -ml-1.5" />
                       </div>
                     </div>
 
-                    {/* THÂN KHUNG PHIM DẢI LỤA */}
-                    <div className="w-[min(56vw,14.5rem)] sm:w-60 p-3 rounded-[2rem] sm:rounded-[2.35rem] bg-gradient-to-b from-white via-rose-50/95 to-pink-100/85 border-2 border-rose-200/90 shadow-[0_14px_30px_-8px_rgba(244,63,94,0.22)] group-hover:border-rose-400 transition-all duration-300">
+                    {/* THÂN KHUNG PHIM DẢI LỤA - KÍCH THƯỚC CÂN ĐỐI, KHÔNG CHE NƠ */}
+                    <div className="w-[min(60vw,15.25rem)] sm:w-64 md:w-[16.5rem] p-2 sm:p-2.5 rounded-[1.7rem] sm:rounded-[2rem] bg-gradient-to-b from-white via-rose-50/95 to-pink-100/85 border-2 border-rose-200/90 shadow-[0_14px_30px_-8px_rgba(244,63,94,0.22)] group-hover:border-rose-400 transition-all duration-300">
                       
-                      {/* Đỉnh khung: Đường viền uốn cong mềm mại với hàng hạt ngọc trai (thay vì đường thẳng gãy góc) */}
-                      <div className="flex items-center justify-between px-3 pt-1 pb-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-rose-300/80 shadow-2xs" />
-                          <span className="w-2 h-2 rounded-full bg-rose-400/80 shadow-2xs" />
-                          <span className="w-2 h-2 rounded-full bg-pink-300/80 shadow-2xs" />
+                      {/* Đỉnh khung gọn gàng */}
+                      <div className="flex items-center justify-between px-2.5 pt-0.5 pb-1.5">
+                        <div className="flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-rose-300/80 shadow-2xs" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-rose-400/80 shadow-2xs" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-pink-300/80 shadow-2xs" />
                         </div>
 
-                        {/* Tag số khung phim viết tay mềm mại */}
-                        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-100/80 text-[10px] font-bold text-rose-600 border border-rose-200/60 shadow-2xs">
+                        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-100/85 text-[10px] font-bold text-rose-600 border border-rose-200/60 shadow-2xs">
                           <span>✨</span>
                           <span>{photo.frameNumber}</span>
                           <span>·</span>
                           <span>2026</span>
                         </div>
 
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-pink-300/80 shadow-2xs" />
-                          <span className="w-2 h-2 rounded-full bg-rose-400/80 shadow-2xs" />
-                          <span className="w-2 h-2 rounded-full bg-rose-300/80 shadow-2xs" />
+                        <div className="flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-pink-300/80 shadow-2xs" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-rose-400/80 shadow-2xs" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-rose-300/80 shadow-2xs" />
                         </div>
                       </div>
 
-                      {/* Đường lượn sóng nhỏ mềm mại SVG thay cho đường kẻ ngang thẳng */}
-                      <div className="w-full h-2 mb-2 px-2 overflow-hidden opacity-60">
-                        <svg className="w-full h-full" viewBox="0 0 200 8" fill="none">
-                          <path
-                            d="M0,4 Q25,0 50,4 T100,4 T150,4 T200,4"
-                            stroke="#fb7185"
-                            strokeWidth="1.5"
-                            strokeDasharray="4 3"
-                          />
-                        </svg>
-                      </div>
-
-                      {/* Bức ảnh kỷ niệm bo tròn mềm mại (rounded-[2rem]), không góc cạnh */}
-                      <div className="relative aspect-4/3 w-full rounded-[2rem] overflow-hidden bg-rose-100 shadow-inner border border-rose-100">
+                      {/* Bức ảnh kỷ niệm to, tỷ lệ đứng gần vuông giúp chân dung rõ & ít khoảng trống */}
+                      <div className="relative aspect-[10/11] w-full rounded-[1.45rem] sm:rounded-[1.75rem] overflow-hidden bg-rose-100 shadow-inner border border-rose-100">
                         <img
                           src={photo.imageUrl}
                           alt={photo.caption}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-106"
                         />
 
                         {/* Lớp bóng kính phản quang satin mềm mại */}
@@ -187,47 +168,19 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
                         </div>
                       </div>
 
-                      {/* Dòng ghi chú cảm xúc bên dưới ảnh với nét chữ mềm mại */}
-                      <div className="mt-3 px-1.5 flex items-center justify-between text-stone-700">
-                        <p className="text-xs font-semibold line-clamp-1 group-hover:text-rose-600 transition-colors">
+                      {/* Dòng ghi chú cảm xúc bên dưới ảnh */}
+                      <div className="mt-2 px-1.5 pb-0.5 flex items-start justify-between gap-1.5 text-stone-700 min-h-[2.15rem]">
+                        <p className="text-[11.5px] sm:text-xs font-semibold leading-[1.35] group-hover:text-rose-600 transition-colors">
                           {photo.caption}
                         </p>
-                        <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-300 shrink-0 ml-1.5 opacity-75 group-hover:opacity-100 transition-opacity" />
-                      </div>
-
-                      {/* Đáy khung: Đường lượn sóng mềm mại và chữ viết tay */}
-                      <div className="w-full h-2 mt-2 px-2 overflow-hidden opacity-60">
-                        <svg className="w-full h-full" viewBox="0 0 200 8" fill="none">
-                          <path
-                            d="M0,4 Q25,8 50,4 T100,4 T150,4 T200,4"
-                            stroke="#fb7185"
-                            strokeWidth="1.5"
-                            strokeDasharray="4 3"
-                          />
-                        </svg>
-                      </div>
-
-                      <div className="flex items-center justify-between px-2 pt-1.5 text-center">
-                        <div className="flex items-center gap-1 text-rose-300 text-xs">
-                          <span>🌸</span>
-                        </div>
-                        <span className="text-[11px] font-handwriting text-rose-500 font-bold tracking-wide">
-                          sweet moments forever
-                        </span>
-                        <div className="flex items-center gap-1 text-rose-300 text-xs">
-                          <span>🌸</span>
-                        </div>
+                        <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-300 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" />
                       </div>
                     </div>
                   </div>
 
-                  {/* =====================================================================
-                      DẢI LỤA SATIN UỐN LƯỢN NỐI GIỮA CÁC KHUNG HÌNH (SILK RIBBON CONNECTOR)
-                      - Vẽ đường cong bezier mềm mại nối hai khung hình lại với nhau
-                      - Tạo cảm giác các bức ảnh cùng nằm trên một dải lụa dài uốn lượn bồng bềnh
-                      ===================================================================== */}
-                  <div className="shrink-0 flex items-center justify-center -mx-3 sm:-mx-4 z-10 pointer-events-none">
-                    <div className="w-10 sm:w-14 h-24 flex items-center justify-center">
+                  {/* DẢI LỤA SATIN UỐN LƯỢN NỐI GIỮA CÁC KHUNG HÌNH */}
+                  <div className="shrink-0 flex items-center justify-center -mx-3 sm:-mx-3.5 z-10 pointer-events-none">
+                    <div className="w-8 sm:w-11 h-24 flex items-center justify-center">
                       <svg className="w-full h-full overflow-visible" viewBox="0 0 50 60" fill="none">
                         <defs>
                           <linearGradient id={`silk-grad-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -236,7 +189,6 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
                             <stop offset="100%" stopColor="#fda4af" />
                           </linearGradient>
                         </defs>
-                        {/* Dải lụa dày uốn cong hình chữ S */}
                         <path
                           d={
                             isEven
@@ -248,7 +200,6 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
                           strokeLinecap="round"
                           className="opacity-75"
                         />
-                        {/* Vệt sáng satin óng ánh chạy giữa dải lụa */}
                         <path
                           d={
                             isEven
@@ -260,7 +211,6 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
                           strokeLinecap="round"
                           className="opacity-80"
                         />
-                        {/* Đốm ngọc nhỏ xinh đính giữa nếp gấp lụa */}
                         <circle
                           cx="25"
                           cy="30"
@@ -280,7 +230,7 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
         </div>
 
         {/* Đường lụa sóng uốn lượn phía DƯỚI (Bottom Silk Ribbon Wave SVG) */}
-        <div className="w-full h-10 overflow-hidden absolute bottom-0 left-0 right-0 pointer-events-none opacity-85 z-10">
+        <div className="w-full h-7 overflow-hidden absolute bottom-0 left-0 right-0 pointer-events-none opacity-85 z-0">
           <svg className="w-full h-full" viewBox="0 0 1200 48" preserveAspectRatio="none">
             <path
               d="M0,20 C200,2 400,44 600,20 C800,2 1000,44 1200,20 L1200,48 L0,48 Z"
@@ -309,12 +259,12 @@ export const FilmStripSection: React.FC<FilmStripSectionProps> = ({ photos }) =>
               <X className="w-5 h-5" />
             </button>
 
-            <div className="aspect-4/3 max-h-[54dvh] w-full rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden bg-rose-50 mb-4 border border-rose-200">
+            <div className="flex items-center justify-center max-h-[65dvh] w-full rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden bg-rose-50/70 p-2 mb-4 border border-rose-200">
               <img
                 src={selectedPhoto.imageUrl}
                 alt={selectedPhoto.caption}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain"
+                className="max-h-[60dvh] w-auto max-w-full object-contain rounded-[1.15rem] sm:rounded-[1.5rem]"
               />
             </div>
 

@@ -45,7 +45,7 @@
 .animate-film-strip {
   display: flex;
   width: max-content;
-  animation: filmRoll 28s linear infinite;
+  animation: filmRoll 34s linear infinite;
 }
 
 .animate-film-strip:hover {

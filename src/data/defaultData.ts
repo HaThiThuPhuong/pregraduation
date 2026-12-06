@@ -83,6 +83,20 @@ export const FILM_PHOTOS: FilmPhoto[] = [
     frameNumber: 'EXP 07',
     tag: 'FOREVER',
   },
+  {
+    id: '8',
+    imageUrl: '/images/film-8.jpg',
+    caption: 'Khoác áo cử nhân rạng rỡ tại CMC University 🎓💙',
+    frameNumber: 'EXP 08',
+    tag: 'GRADUATE',
+  },
+  {
+    id: '9',
+    imageUrl: '/images/film-9.jpg',
+    caption: 'Dấu ấn tuổi 21 tự hào dưới mái trường CMC ✨📸',
+    frameNumber: 'EXP 09',
+    tag: 'CMC 2026',
+  },
 ];
 
 export const INITIAL_RSVP_LIST: RsvpRecord[] = [];

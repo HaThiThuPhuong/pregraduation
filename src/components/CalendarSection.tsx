@@ -172,12 +172,12 @@ export const CalendarSection: React.FC<CalendarSectionProps> = ({ partyInfo }) =
             </div>
 
             {/* Paper Header Title */}
-            <div className="text-center mb-2.5 sm:mb-3.5">
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-rose-700 uppercase">
-                THÁNG 12 · 2026
+            <div className="text-center mb-2 sm:mb-3">
+              <h2 className="text-[clamp(1.85rem,4.5vw,2.75rem)] font-normal font-wavy text-rose-700 tracking-wide leading-[1.35] pt-0.5">
+                Tháng 12 · 2026
               </h2>
-              <p className="text-[11px] sm:text-xs font-bold tracking-[0.16em] text-stone-800 uppercase mt-0.5">
-                LỊCH HẸN TỐT NGHIỆP · {partyInfo.nickname}
+              <p className="text-[clamp(1.2rem,3vw,1.65rem)] font-normal font-wavy text-stone-800 tracking-wide leading-[1.35] -mt-0.5">
+                Lịch Hẹn Tốt Nghiệp · {partyInfo.nickname}
               </p>
             </div>
 
