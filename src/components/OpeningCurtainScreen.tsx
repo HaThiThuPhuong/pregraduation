@@ -18,7 +18,7 @@ export const OpeningCurtainScreen: React.FC<OpeningCurtainScreenProps> = ({
   // 'sealed' -> closed envelope; 'unfolding' -> flap lifts + card rises out; 'exiting' -> bloom into main page
   const [phase, setPhase] = useState<'sealed' | 'unfolding' | 'exiting'>('sealed');
   const [flapBehindCard, setFlapBehindCard] = useState(false);
-  const [cardEmerged, setCardEmerged] = useState(false);
+  const [cardEmerged, setCardEmerged] = useState(true);
 
   const hasStartedUnfold = useRef(false);
   const hasEntered = useRef(false);
